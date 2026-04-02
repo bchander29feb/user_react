@@ -1,0 +1,101 @@
+/* ======= Form Base ======= */
+form {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ======= Input, Textarea, Select ======= */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0 1rem 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  outline: none;
+}
+
+/* ======= Buttons ======= */
+button,
+input[type="submit"],
+input[type="reset"] {
+  background-color: #4a90e2;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background-color: #357abd;
+  transform: scale(1.02);
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="reset"]:active {
+  transform: scale(0.98);
+}
+
+/* ======= Labels ======= */
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+/* ======= Radio and Checkbox ======= */
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: 0.5rem;
+  accent-color: #4a90e2; /* modern browsers */
+}
+
+/* ======= Textarea Specific ======= */
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ======= Error & Success States ======= */
+input.error,
+textarea.error,
+select.error {
+  border-color: #e74c3c;
+}
+
+input.success,
+textarea.success,
+select.success {
+  border-color: #2ecc71;
+}

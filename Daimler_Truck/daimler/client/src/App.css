@@ -1,0 +1,42 @@
+.modalContainer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.6);
+  top: 0;
+  height: 100vh;
+}
+
+.modalContent {
+  background: #fff;
+  max-width: 500px;
+  margin: 15px auto 0;
+  padding: 15px;
+  z-index: 999;
+  position: relative;
+  cursor: default;
+}
+
+form {
+  max-width: 450px;
+  border: 1px solid #ccc;
+  padding: 30px 30px;
+  margin: 15px auto;
+}
+
+form > div > input {
+  margin: 0 0 15px 0;
+  border: 1px solid #333;
+}
+
+form > div > label {
+  max-width: 80px;
+  display: inline-block;
+  width: 100%;
+}
+
+button {
+  border: 1px solid #222;
+  padding: 5px 15px;
+  margin: 15px 0;
+}

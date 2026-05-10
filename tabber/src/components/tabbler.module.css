@@ -1,0 +1,11 @@
+/* tabbler.module.css */
+.tabber {
+  padding: 8px 16px;
+  border-radius: 5px;
+  margin-right: 5px;
+}
+
+.green {
+  background-color: green;
+  color: white;
+}

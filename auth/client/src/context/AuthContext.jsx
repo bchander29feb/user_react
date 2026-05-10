@@ -58,9 +58,13 @@ const AuthProvider = ({ children }) => {
       console.log(error.response.data.message);
     }
   };
+  const logout = () => {
+    setUser(null); // user state clear
+    localStorage.removeItem("user"); // agar store kiya hai
+  };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, loading }}>
+    <AuthContext.Provider value={{ user, login, register, loading, logout }}>
       {children}
     </AuthContext.Provider>
   );

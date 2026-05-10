@@ -1,0 +1,9 @@
+.input {
+  margin: 10px 0 15px;
+}
+
+.label {
+  max-width: 70px;
+  width: 100%;
+  display: inline-block;
+}

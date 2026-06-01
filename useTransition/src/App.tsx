@@ -1,10 +1,11 @@
+import { useState, useMemo } from "react";
 import "./App.css";
-import Child from "./Child.js";
+import Parent from "./components/Parent";
 
 function App() {
   return (
     <>
-      <Child />
+      <Parent />
     </>
   );
 }

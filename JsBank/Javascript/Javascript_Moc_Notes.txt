@@ -1,0 +1,1075 @@
+
+// jwt => json web token
+
+how can we logout if using HttpOnly Cookie ??
+ka matlab frontend cookie ko read ya delete nahi kar sakta.
+Isliye logout request backend ko jati hai
+export const userLogout = () => API.post("/auth/logout");
+httpOnly: true
+ka matlab frontend cookie ko read ya delete nahi kar sakta.
+Ye kaam nahi karega: document.cookie = "";
+
+Isliye logout request backend ko jati hai
+export const userLogout = () => API.post("/auth/logout");
+
+Yahan backend browser ko bolta hai:
+Set-Cookie: token=; Expires=...
+Aur browser cookie delete kar deta hai.
+
+Token expire ho jaye to?
+Maan lo JWT expire ho gaya.
+
+Frontend:
+await API.get("/auth/me");
+
+Backend:
+jwt.verify(token, secret); => Fail ho jayega aur:
+401 Unauthorized
+User automatically logged out jaisa behave karega.
+
+===> Manual Logout
+User clicks Logout
+        ↓
+POST /auth/logout
+        ↓
+Backend clears cookie
+        ↓
+User logged out
+
+===> Expired Token
+User opens app
+        ↓
+GET /auth/me
+        ↓
+JWT expired
+        ↓
+401 Unauthorized
+        ↓
+Frontend clears user state
+        ↓
+Redirect to Login
+
+
+Cookie-based authentication me token ko browser ki cookie
+me store kiya jata hai, na ki localStorage ya sessionStorage me.
+
+
+
+
+
+Cookie-based approach ===>
+Login ke baad backend:
+res.cookie("token", token, {
+  httpOnly: true,
+});
+
+bhejta hai.
+Browser automatically cookie save kar leta hai.
+Frontend ko ye karne ki zarurat nahi:
+
+Aur na hi manually token bhejna padta hai.
+Browser khud request ke saath cookie bhej deta hai:
+==>
+✅ JWT generate hua
+✅ Browser cookie me save hua
+Isliye jab tumne response dekha:
+
+{
+  user: {...}
+}
+
+Token cookie me hai, JSON response me nahi.
+
+Cookie kaise check karoge?
+Browser DevTools:
+Application
+  → Cookies
+    → http://localhost:5000
+
+
+===> Agar cookie-based auth use kar rahe ho, to next important step hai:
+const API = axios.create({
+  baseURL: "http://localhost:5000/api",
+  withCredentials: true,
+});
+
+taaki browser backend ko cookie wapas bheje. Ye setting bahut log miss kar dete hain.
+
+
+Real-world Cookie Auth Flow
+Step 1: App load hote hi /auth/me call karo
+
+useEffect(() => {
+  checkAuth();
+}, []);
+
+const checkAuth = async () => {
+  try {
+    const res = await API.get("/auth/me");
+    setUser(res.data.user);
+  } catch {
+    setUser(null);
+  }
+};
+
+Step 2: Backend cookie verify karega
+
+Agar cookie valid hai:
+res.json(user);
+
+Step 3: AuthContext me user store karo
+
+const [user, setUser] = useState(null);
+
+const checkAuth = async () => {
+  try {
+    const res = await API.get("/auth/me");
+    setUser(res.data.user);
+  } catch {
+    setUser(null);
+  } finally {
+    setLoading(false);
+  }
+};
+
+Step 4: Protected Route
+Ab token check nahi karoge.
+User check karoge:
+
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+export default function ProtectedRoute() {
+  const { user, loading } = useAuth();
+  if (loading) return <p>Loading...</p>;
+  return user ? <Outlet /> : <Navigate to="/login" />;
+}
+
+
+Login
+  ↓
+Backend creates JWT
+  ↓
+JWT stored in httpOnly cookie
+  ↓
+Frontend cannot read token
+  ↓
+Frontend calls /auth/me
+  ↓
+Backend verifies cookie
+  ↓
+Returns user
+  ↓
+user state set
+  ↓
+ProtectedRoute checks user, not token
+
+Yahi pattern production React + Node apps me bahut common hai. 
+Token browser ke paas hota hai, lekin frontend usse directly read nahi karta;
+frontend sirf "current user authenticated hai ya nahi?"
+ye /auth/me se pata karta hai.
+
+1. HTTP-Only Cookies ✅
+res.cookie("token", token, {
+  httpOnly: true,
+});
+
+Fayda:
+
+JavaScript token read nahi kar sakti.
+XSS attack me token chori karna mushkil ho jata hai.
+
+
+2. Secure Cookies ✅
+
+Production me:
+
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,
+});
+
+Fayda:
+
+Cookie sirf HTTPS connection par bheji jayegi.
+HTTP par leak nahi hogi.
+
+3. Password Hashing ✅
+Kabhi bhi plain password save nahi karte.
+const hashed = await bcrypt.hash(password, 10);
+Database me:
+$2b$10$...
+store hota hai, actual password nahi.
+
+
+4. JWT Expiration ✅
+jwt.sign(
+  { id },
+  process.env.JWT_SECRET,
+  {
+    expiresIn: "7d",
+  }
+);
+
+Fayda:
+
+Token hamesha valid nahi rehta.
+Expire hone par dubara login karna padta hai.
+
+Aaj ke time me most common production setup ye hai:
+JWT
++ HttpOnly Cookie
++ Secure Cookie
++ SameSite=Lax
++ bcrypt Password Hashing
++ Rate Limiting
+
+User Login
+    ↓
+Password verify (bcrypt)
+    ↓
+JWT generate
+    ↓
+JWT HttpOnly cookie me store
+    ↓
+Browser automatically cookie bhejta hai
+    ↓
+Backend JWT verify karta hai
+
+
+Small / Medium SaaS Apps
+
+Bahut saare React + Node apps me:
+
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax",
+});
+
+Enterprise / Large Scale Apps
+Large companies aksar:
+Access Token (15 min)
++
+Refresh Token (7-30 days)
++
+HttpOnly Cookies
+
+
+🧠 XSS ?? 
+
+ how to prote xss attaacks
+ 1. use senitise user input data
+ 2. use csp header -  content security policy
+ 3. use httponly cookie for server 
+
+🛡️ XSS Protection (Short Points)
+	✅ Escape output HTML (<, >, &, ", ')
+	✅ Validate user input (allow only expected data)
+	✅ Sanitize input (remove scripts/HTML using libraries)
+	✅ Use frameworks that auto-escape (React, Angular, Vue)
+	✅ Avoid innerHTML (use textContent instead)
+	✅ Use Content Security Policy (CSP) to block unsafe scripts
+	✅ HttpOnly cookies (protect session cookies from JS access)
+	✅ Secure templating engines (avoid raw HTML injection)
+	✅ Encode data before rendering in the browser
+
+
+
+ how to protect xsrf attaacks ?
+ 
+ 1 use sameSite atrribute  =>  strict / lax
+  agar ye laga huva hai to broswer dusari site k through bank par request nahi bhega kyuki
+  humne stricly bata rakha hai use satesite = strict ya lax rakha hia
+  
+  2. if we are using html5 form then use csrf token
+  
+	🛡️ CSRF (XSRF) Protection
+	✅ Use CSRF tokens (most important)
+	   Unique token per session/request
+	   Server verifies it before processing request
+	✅ Set cookies with SameSite
+	   SameSite=Strict (strong protection)
+	   SameSite=Lax (balanced)
+	✅ Check Origin / Referer headers
+	   Allow requests only from trusted domains
+	✅ Require authentication for sensitive actions
+	   Re-login or password confirmation for important changes
+	✅ Use POST instead of GET for state changes
+	   Avoid actions triggered by URL links
+	✅ Avoid relying only on cookies for auth
+	  Combine with tokens (like JWT in headers)
+	✅ CAPTCHA for critical actions
+	  Extra verification step for high-risk operations
+  
+
+
+👉 XSS (Cross-Site Scripting) ek security vulnerability hai jisme attacker 
+tumhari website me malicious JavaScript inject kar deta hai,
+aur wo script dusre users ke browser me run ho jati hai.
+
+XSS ka sabse bada risk
+localStorage Token Theft
+Isliye HttpOnly Cookie popular hai
+
+res.cookie("token", token, {
+  httpOnly: true
+});
+me store hai, to malicious script ye nahi kar sakti:
+
+se token read nahi hoga.
+Isliye XSS hone par bhi JWT churana kaafi mushkil ho jata hai.
+
+XSS se bachne ke common methods
+1. React ka normal rendering use karo
+<p>{userInput}</p>
+2. dangerouslySetInnerHTML avoid karo
+Agar use karna pade to content sanitize karo.
+import DOMPurify from "dompurify";
+const cleanHtml = DOMPurify.sanitize(html);
+3. HttpOnly Cookies
+httpOnly: true
+Token theft risk kam.
+
+XSS (Cross-Site Scripting) ek vulnerability hai jisme attacker malicious
+JavaScript inject karke victim ke browser me execute kar deta hai.
+Isse cookies, session data, ya user actions compromise ho sakte hain.
+React escaping, input sanitization, CSP,
+aur HttpOnly cookies iske common defenses hain.
+
+🧠 CSRF ?? 
+CSRF (Cross-Site Request Forgery) ek attack hai jisme attacker user ke
+browser ko force karta hai ki wo kisi trusted website par request bheje
+— user ki permission ke bina.
+
+Maan lo user tumhari banking site me login hai:
+Aur uske browser me auth cookie already hai:
+token=abc123
+Ab user kisi malicious site par chala gaya:
+Browser automatically cookie bhej dega:
+Bank ko lagega ki genuine user ne request bheji hai.
+Yahi CSRF attack hai.
+
+JWT + LocalStorage me CSRF kyu kam issue hai?
+Kyuki browser automatically:
+Authorization: Bearer token nahi bhejta.
+Frontend manually bhejta hai.
+Isliye CSRF ka risk comparatively kam hota hai.
+
+
+Maan lo user login hai.
+Browser ke paas cookie hai:
+Ab user kisi attacker website par gaya:
+
+<form action="https://yourapp.com/api/delete-account" method="POST">
+</form>
+<script>
+document.forms[0].submit();
+</script>
+
+Jab form submit hoga, browser automatically cookie attach kar dega:
+POST /api/delete-account
+Cookie: token=abc123
+
+Agar tum JWT + HttpOnly Cookie use kar rahe ho, 
+to CSRF ko specifically samajhna important hai.
+
+res.cookie("token", token, {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: process.env.NODE_ENV === "production",
+});
+
+Browser cookie save kar leta hai.
+Baad me jab frontend request bhejta hai:
+await API.get("/auth/me");
+Browser automatically:
+Cookie: token=abc123
+attach kar deta hai.
+
+CSRF problem kahan aati hai?
+Maan lo user login hai aur cookie browser me hai.
+Ab user kisi attacker site par chala gaya:
+
+<form action="https://yourapp.com/api/order/cancel" method="POST">
+</form>
+
+<script>
+document.forms[0].submit();
+</script>
+
+Browser sochega:
+Request yourapp.com ko ja rahi hai
+Mere paas us domain ki cookie hai
+Cookie attach kar do
+Aur bhej dega:
+
+http
+POST /api/order/cancel
+Cookie: token=abc123
+Backend ko lagega genuine user ne request bheji hai.
+
+
+Tumhari current protection
+Tum use kar rahe ho:
+sameSite: "lax"
+Ye bahut important hai.
+Modern browsers cross-site requests par cookie bhejne ko restrict kar dete hain.
+Isliye basic CSRF attacks kaafi had tak block ho jate hain.
+
+
+
+🧠 Promise Kya Hai?
+👉 Promise JavaScript ka ek object hota hai jo future mein milne wale result ko represent karta hai.
+
+
+
+
++👉 Ye asynchronous operations (API Calls, File Reading, Timers) ko handle karne ke liye use hota hai.
+
+Promise ke 3 States
+
+1. Pending
+   Kaam abhi chal raha hai.
+
+2. Fulfilled (Resolved)
+   Kaam successfully complete ho gaya.
+
+3. Rejected
+   Kaam fail ho gaya.
+
+Promise Methods
+
+👉 Promise.all() → Sab promises successful hone chahiye.
+👉 Promise.allSettled() → Har promise ka result deta hai.
+👉 Promise.race() → Jo promise sabse pehle complete hoga uska result milega.
+👉 Promise.any() → Jo pehla successful promise hoga uska result milega.
+
+
+
+---
+
+🧠 Callback Function
+
+👉 Callback Function wo function hota hai jo kisi dusre function ko argument ke roop mein diya jata hai aur baad mein execute hota hai.
+
+Use Cases
+
+👉 Event Handling
+
+👉 setTimeout
+
+👉 API Calls
+
+---
+
+🧠 Higher Order Function (HOF)
+
+👉 Higher Order Function wo function hota hai jo:
+
+1. Function ko argument ke roop mein accept kare
+
+2. Function return kare
+
+Examples:
+
+map()
+
+filter()
+
+reduce()
+
+---
+
+🧠 Closure Kya Hai?
+
+👉 Closure tab banta hai jab ek inner function apne outer function ke variables ko access kar sakta hai, even after outer function execute ho chuka ho.
+
+Use Cases
+
+✅ Data Privacy
+
+✅ Memoization
+
+✅ Debounce
+
+✅ Currying
+
+---
+
+🧠 Hoisting Kya Hai?
+
+👉 JavaScript variables aur functions ko execution se pehle memory mein move kar deta hai.
+
+var
+
+👉 Hoist hota hai aur undefined assign hota hai.
+
+let aur const
+
+👉 Hoist hote hain lekin TDZ mein rehte hain.
+
+---
+
+🧠 Temporal Dead Zone (TDZ)
+
+👉 TDZ wo area hai jahan variable declare to ho chuka hota hai lekin access nahi kiya ja sakta.
+
+Example:
+
+console.log(a);
+
+let a = 10;
+
+Output:
+
+ReferenceError
+
+---
+
+🧠 Axios Kya Hai?
+
+👉 Axios ek Promise-based HTTP Client hai.
+
+👉 API Calls karne ke liye use hota hai.
+
+Supported Environment
+
+✅ Browser
+
+✅ Node.js
+
+Axios Ke Benefits
+
+1. Easy API Calls
+
+2. Automatic JSON Parsing
+
+3. Better Error Handling
+
+4. Interceptors Support
+
+5. Request Cancellation
+
+---
+
+🧠 Event Propagation Kya Hai?
+
+👉 Event Propagation ka matlab hai event ka DOM tree mein travel karna.
+
+Iske 3 Phases hote hain:
+
+1. Capturing Phase
+
+2. Target Phase
+
+3. Bubbling Phase
+
+👉 By default JavaScript Bubbling use karta hai.
+
+stopPropagation()
+
+👉 e.stopPropagation() use karne se event parent tak nahi jata.
+
+---
+
+🧠 Event Delegation Kya Hai?
+
+👉 Parent element par event lagakar child elements ke events handle karna Event Delegation kehlata hai.
+
+Benefits
+
+✅ Better Performance
+
+✅ Less Memory Usage
+
+✅ Dynamic Elements Support
+
+---
+
+🧠 Debounce Kya Hai?
+
+👉 Debounce ek technique hai jo repeatedly trigger hone wale function ko delay karti hai.
+
+👉 Function tab execute hota hai jab user kuch time tak action karna band kar de.
+
+Use Cases
+
+✅ Search Box
+
+✅ Autocomplete
+
+✅ Window Resize
+
+Benefits
+
+✅ API Calls Kam
+
+✅ Better Performance
+
+✅ Smooth UI
+
+---
+
+🧠 Throttle Kya Hai?
+
+👉 Throttle function ko fixed interval mein execute karta hai.
+
+👉 User kitni bhi baar action kare function fixed time gap mein hi chalega.
+
+Use Cases
+
+✅ Scroll Event
+
+✅ Live Chat Button
+
+✅ Submit Button
+
+Benefits
+
+✅ Better Performance
+
+✅ Event Flooding Control
+
+---
+
+🧠 Memory Leak Kya Hota Hai?
+
+👉 Memory Leak tab hota hai jab application memory ko free nahi karti
+ jab uski zarurat khatam ho chuki ho.
+
+👉 Memory leak = Memory bharti ja rahi hai lekin clear nahi ho rahi.
+
+React Mein Memory Leak
+
+1. Component mount hua
+
+2. API Call start hui
+
+3. Component unmount hua
+
+4. API response aaya
+
+5. State update hone lagi
+
+Result:
+
+Can't perform a React state update on an unmounted component
+==> React ek aise component ki state update karne ki koshish kar raha hai
+ jo ab page par exist hi nahi karta.
+ 1. Home component mount hua
+2. API call start hui
+3. User dusre page par chala gaya
+4. Home component unmount ho gaya
+5. API response aa gaya
+6. setUsers(data) chala
+ 
+ Problem => Home component to pehle hi destroy ho chuka hai.
+           Lekin API callback ko ye pata nahi hai, isliye wo:
+		   setUsers(data);
+		   chalane ki koshish karta hai.
+		   
+React bolta hai:
+Can't perform a React state update on an unmounted component
+"Jis component ki state update kar rahe ho, wo component ab mounted hi nahi hai."
+
+Isse memory leak kyu kehte hain?
+Kyunki background mein kuch kaam (API call, timer, subscription, websocket, 
+event listener) ab bhi chal raha hai jabki component khatam ho chuka hai.
+
+Agar cleanup na karo:
+Component gaya
+↓
+Interval chalta raha
+↓
+Memory aur resources waste
+
+ ===> Modern Fix (AbortController) ===>
+seEffect(() => {
+  const controller = new AbortController();
+
+  fetch("/api/users", {
+    signal: controller.signal,
+  })
+    .then(res => res.json())
+    .then(data => setUsers(data))
+    .catch(err => {
+      if (err.name !== "AbortError") {
+        console.error(err);
+      }
+    });
+
+  return () => controller.abort();
+}, []);
+
+	Component unmount
+	↓
+	API cancel
+	↓
+	Response ignore
+	↓
+	No warning
+	
+Ye warning tab aati hai jab koi asynchronous operation (API call, timer, 
+subscription, etc.) component ke unmount hone ke baad bhi complete ho 
+jata hai aur state update karne ki koshish karta hai. React state
+update ko ignore kar deta hai aur warning deta hai ki component 
+ab mounted nahi hai. Isse bachne ke liye cleanup function mein 
+request cancel ya subscription remove karni chahiye. 
+
+
+==================================================
+
+🧠 AbortController Kya Hai?
+
+👉 AbortController ek built-in Browser API hai.
+
+👉 Ye asynchronous operations ko cancel karne ke liye use hota hai.
+
+👉 Mostly Fetch API requests cancel karne ke liye use hota hai.
+
+Use Cases
+
+✅ Fetch API Cancel Karna
+
+✅ Memory Leak Prevent Karna
+
+Flow
+
+1. Component mount hua
+
+2. API Call start hui
+
+3. Component unmount hua
+
+4. controller.abort() call hua
+
+5. API request cancel ho gayi
+
+---
+
+🧠 Memoization Kya Hai?
+
+👉 Memoization ek performance optimization technique hai.
+
+👉 Ek baar calculation karo.
+
+👉 Result cache mein store karo.
+
+👉 Same input aaye to cache se result return karo.
+
+Benefits
+
+✅ Fast Performance
+
+✅ Repeated Calculation Avoid
+
+✅ Unnecessary Re-rendering Kam
+
+React Memoization Tools
+
+👉 React.memo()
+
+👉 useMemo()
+
+👉 useCallback()
+
+---
+
+🧠 React.memo Kya Hai?
+
+👉 React.memo component ko unnecessary re-render hone se bachata hai.
+
+Use Cases
+
+✅ Large Lists
+
+✅ Expensive Components
+
+---
+
+🧠 useMemo vs useCallback
+
+useMemo
+
+👉 Computed value ko memoize karta hai.
+
+useCallback
+
+👉 Function ko memoize karta hai.
+
+Easy Rule
+
+👉 Value Save Karni Hai → useMemo
+
+👉 Function Save Karna Hai → useCallback
+
+---
+
+🧠 useTransition Kya Hai?
+
+👉 React ka performance optimization hook hai.
+
+👉 Heavy state updates ko low priority bana deta hai.
+
+Syntax
+
+const [isPending, startTransition] = useTransition();
+
+Kab Use Karein?
+
+✅ Large List Filtering
+
+✅ Heavy Rendering
+
+✅ Complex Search Results
+
+Kab Use Na Karein?
+
+❌ API Calls
+
+❌ Small Lists
+
+Easy Rule
+
+👉 Network Slow → Debounce
+
+👉 Rendering Slow → useTransition
+
+---
+
+🧠 Virtual DOM
+
+👉 Virtual DOM actual DOM ki lightweight copy hoti hai.
+
+👉 React pehle Virtual DOM update karta hai.
+
+👉 Phir diffing karke sirf changed part Actual DOM mein update karta hai.
+
+Benefits
+
+✅ Fast Rendering
+
+✅ Better Performance
+
+---
+
+🧠 React Key Prop
+
+👉 React list items ko uniquely identify karne ke liye key use karta hai.
+
+Wrong:
+
+key={index}
+
+Better:
+
+key={user.id}
+
+Benefits
+
+✅ Correct Re-rendering
+
+✅ Better Performance
+
+---
+
+🧠 Pure Function Kya Hai?
+
+👉 Pure Function hamesha same input par same output deta hai.
+
+👉 Kisi external variable ko modify nahi karta.
+
+Conditions
+
+1. Same Input → Same Output
+
+2. No Side Effects
+
+---
+
+🧠 Currying Kya Hai?
+
+👉 Currying ek technique hai jisme multiple arguments wale function ko multiple single-argument functions mein convert kar diya jata hai.
+
+Benefits
+
+✅ Reusability
+
+✅ Readable Code
+
+✅ Functional Programming
+
+✅ Partial Application
+
+---
+
+🧠 Shallow Copy vs Deep Copy
+
+Shallow Copy
+
+👉 Sirf top level copy hoti hai.
+
+👉 Nested objects reference share karte hain.
+
+Example:
+
+const copy = {...obj}
+
+Deep Copy
+
+👉 Pure object ki new copy banti hai.
+
+👉 Nested objects bhi alag memory mein hote hain.
+
+Example:
+
+structuredClone(obj)
+
+JSON.parse(JSON.stringify(obj))
+
+---
+
+🧠 Short Circuit Evaluation
+
+👉 && aur || operators unnecessary expressions ko execute hone se rok dete hain.
+
+AND (&&)
+
+true && "Hello"
+
+Output:
+
+Hello
+
+OR (||)
+
+false || "Hello"
+
+Output:
+
+Hello
+
+React Example:
+
+{isLoggedIn && <Dashboard />}
+
+---
+
+🧠 Nullish Coalescing Operator (??)
+
+👉 Nullish Coalescing Operator default value provide karne ke liye use hota hai.
+
+Syntax:
+
+a ?? b
+
+Agar a null ya undefined hai to b return hoga.
+
+Warna a return hoga.
+
+Example:
+
+null ?? "Default"
+
+Output:
+
+Default
+
+Important:
+
+false
+
+0
+
+""
+
+NaN
+
+Nullish values nahi hote.
+================================
+🧠ESM vs CommonJS?
+
+ESM (ECMAScript Modules) aur CommonJS JavaScript mein modules import/export karne ke do alag systems hain.
+CommonJS traditionally Node.js mein use hota tha, jabki ESM JavaScript ka official standard module
+system hai.
+
+
+CommonJS
+const utils = require("./utils");
+module.exports = utils;
+
+require() aur module.exports use karta hai.
+Synchronous loading.
+Purane Node.js projects mein common hai.
+
+ESM (ECMAScript Modules)
+
+import utils from "./utils.js";
+export default utils;
+
+import aur export use karta hai.
+Static analysis support karta hai.
+Tree shaking possible hai.
+Modern JavaScript aur React projects mein preferred hai.
+
+================================
+ 🧠 Prototypal inheritance?
+ 
+.prototype  =>  n JavaScript, every function and object has a hidden property called prototype 
+or __proto__.   (=> Inheritance means an object can access properties and methods from another object.
+ In JavaScript, this happens through the prototype chain
+ 
+Prototype क्या होता है?
+Prototype एक object होता है,
+जो दूसरे objects को property और method use करने की सुविधा देता है।
+यानि — एक object दूसरे object से features ले सकता है
+
+let obj = {
+  name: 'bhuvan',
+  age: 25,
+  details: function () {
+    return this.name + ' ' + this.age;
+  },
+};
+
+with  the help of __proto__ i can access all old object values like : __proto__.name, __proto__.age
+and if you are console it {obj1.__proto__}.
+i will get all values and methods of old object
+
+let obj1 = {
+  weight: '65kg',
+  height: '165cm',
+  __proto__: obj,
+};
+
+console.log(obj1.details());
+================================
+🧠 Call, Apply और Bind methods ?
+
+ 
+call, apply, bind kya hain ?
+ 
+JavaScript में call, apply और bind का इस्तेमाल this की value control करने के लिए किया जाता है।
+ये तीनों Function.prototype के methods हैं।
+ 
+function greet(city, country) {
+  console.log(`मैं ${this.name} हूँ, ${city}, ${country} से`);
+}
+
+const person = { name: "Bhuvan" };
+greet.call(person, "Hyderabad", "India");
+
+if we have a methods  and we want to use the same methods in another object
+then we can use call apply bind methods
+
+we are using this mehtods becuase we have same property abc for the same property we are not create same mehtod
+agin and agin that's the reson we will use same mthods for all object.
+
+with the help of  __proto__ we can acces old object all values and methods as well but here
+we will acess only method becuase for all object properties are same.
+================================
+🧠 CORS ??
+CORS is a browser security mechanism that controls whether a web page can make requests to a different domain,
+protocol, or port than the one from which it was loaded.
+================================

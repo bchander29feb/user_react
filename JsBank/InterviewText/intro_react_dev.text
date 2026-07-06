@@ -1,0 +1,665 @@
+==================================================
+🧠webmD:
+WebMD is a completely healthcare-based project.
+They publish articles related to healthcare and diseases.
+For that project, I created doctor pages, appointment pages,
+dashboard pages, and authentication.
+
+🧠 Cox Automotive
+cox automotive is autobile based project they sale and by old cars,
+for that projecct i did same thing, they have multiple delears for all cars
+like toyota , hundai, marcasis , foxbegan, nissan,BMW.
+for each delear i build ui like inventory pages, dashboard pages, cars listing pages.
+ 
+Dealership management का मतलब है car dealerships के 
+business operations को manage करना। 
+इसमें inventory, sales, customers, payments और reports
+को efficiently handle करना शामिल होता है।
+Cox Automotive platform dealers को ये सब online manage
+करने का solution देता है।
+
+Automobile (Car Dealership) Example
+Cox Automotive जैसे platform में:
+Dealer के पास cars का stock होता है
+Inventory में include होता है:
+Car model (Toyota Corolla, BMW X5)
+Color
+Year / Registration
+Price
+Availability status (Available / Sold)
+Example:
+
+Inventory:
+1. Toyota Corolla – White – 2023 – $25,000 – Available
+2. BMW X5 – Black – 2022 – $50,000 – Sold
+Interview में Simple Answer
+
+Inventory का मतलब है किसी business के पास उपलब्ध सामान 
+या stock। Automobile dealerships में inventory में cars,
+models, colors और availability status शामिल होते हैं।
+
+==================================================
+🧠 What is the workflow you follow?
+
+Yeah, we had a Jira portal where we received tasks. 
+So once we got a task in Jira, we needed to check whether we were 
+creating a new UI. For that UI, we had the necessary things like 
+the task description, Figma design, and API details.
+
+==================================================
+🧠 How do you collaborate with your team?
+Mostly, we collaborate with the design and backend teams. 
+If we are creating a new UI, we get the necessary details 
+like Figma designs from the design team. From the backend team,
+we get the API details. Once we have the APIs, 
+we test them in Postman and check the exact API format.
+==================================================
+🧠 what is your strength ??
+My strength is  i am a quick learner and a good team collaborator.
+I can adapt to new technologies easily and work effectively with both 
+design and backend teams.
+
+I am always happy when I get a chance to learn new things!
+==================================================
+🧠 what is your weeknes ??
+My weakness is that I get bored when I don’t have work to do.
+i want to be busy alway if i have work so that will be very tought time 
+and i get board.
+ I like to stay busy and productive.
+ 
+I like to watch tutorials form udemy and youtube honselty 
+I don’t like to read doucmeatnion as compare to wath tutorials 
+form udemy and outube ?
+==================================================
+
+🧠 what is your goals ??
+My goal is to become a Full Stack Developer. 
+Right now, I am working as a Frontend Developer, 
+and along with that, I am learning Node.js, 
+Express.js, databases like MongoDB, and backend API development 
+to become a complete Full Stack Developer.
+ ==================================================
+🧠 how to you handle bugs ?? 
+When I face a bug, I follow a step-by-step debugging process to find and fix the 
+issue efficiently.
+
+1. Understand the bug
+	First I carefully read the issue and try to understand what is going wrong.
+	What is expected?
+	What is actually happening?
+ 
+ 2. Reproduce the bug
+ I try to reproduce the bug consistently.
+ Same steps as user
+Same environment (browser, device, API)
+ 
+ 3. Debug using tools
+ Then I investigate using debugging tools.
+ Console logs
+Browser DevTools
+Network tab (API issues)
+React state/props inspection
+ 
+ 4. Identify root cause
+	I find the exact reason behind the bug.
+	Logic error
+	State issue
+	API failure
+	UI rendering issue
+
+==================================================
+🧠 How I handle production bugs ???? 
+When a bug occurs in production, I follow a structured and calm debugging 
+approach to quickly identify and fix the issue without impacting users further.
+
+1. Identify and confirm the issue
+ 
+First I verify the bug and understand its impact.
+Which users are affected
+Is it UI, API, or performance issue
+Can I reproduce it?
+ 
+ 
+2. Check logs and monitoring
+
+Then I investigate using available tools.
+Browser console logs
+Backend/server logs
+Error tracking tools (if available)
+Network/API responses
+ 
+ 
+ 3. Reproduce in local/staging
+I try to reproduce the same issue in a controlled environment to understand root cause.
+ 
+4. Find root cause
+
+After debugging, I identify the exact issue.
+State/props issue
+API failure
+Incorrect logic
+Deployment/config issue
+ 
+5. Apply quick fix (hotfix if needed)
+
+If it's critical, I apply a hotfix carefully without breaking other features.
+ 
+ 6. Test before release
+	I test the fix properly:
+	Edge cases
+	Related features
+	Regression checks
+	
+7. Deploy safely
+I deploy the fix using proper process (staging → production if possible).
+
+8. Monitor after fix
+After deployment, I monitor logs and system behavior to ensure everything is stable.
+
+9. Prevent future issues
+Finally, I ensure it doesn’t happen again by:
+
+When I face production bugs, I first confirm and reproduce the issue,
+then analyze logs and monitoring tools to find the root cause.
+After identifying the problem, I apply a safe fix, test it properly, 
+deploy it, and monitor the system. I also add preventive measures to 
+avoid similar issues in the future.
+
+
+Adding validations
+Improving error handling
+Writing tests
+Adding better logging/monitoring	
+==================================================
+🧠  Tell me about a time you missed a deadline.
+One challenging task I worked on was implementing new validation rules in a form. 
+The challenge was that the same validation logic was being used by many other forms
+in the application. I had to make sure that my changes worked for the new 
+requirement without affecting the existing forms. I carefully tested different
+scenarios and verified that the other forms continued to work correctly. 
+This made the task a bit complex, but I was able to complete it successfully.
+
+
+example 
+
+मान लो आपके application में Register Form, Profile Form, और Employee Form हैं। 
+तीनों में Email field है ,और सभी एक shared validation function use करते हैं।
+
+// validation.js
+export const validateEmail = (email) => {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(email);
+};
+
+new requirement आती है:
+Email केवल company domain (@company.com) का होना चाहिए।
+
+अगर आप shared validation को सीधे बदल देते हो:
+export const validateEmail = (email) => {
+  return email.endsWith("@company.com");
+};
+
+तो Register Form, Profile Form, और Employee Form — सभी प्रभावित हो जाएंगे।
+
+Challenge यह होता है कि:
+
+Employee Form में company email mandatory है।
+Register Form में कोई भी valid email allow होना चाहिए।
+Profile Form में पुरानी emails भी valid रहनी चाहिए।
+
+इसलिए validation change करते समय आपको ensure करना पड़ता है कि दूसरे forms break न हों।
+
+ ==================================================
+🧠 What is the most challenging task you did ?? or 
+Describe a challenging bug you fixed in a React application. ??
+
+last time i got a task build debounceing functionality,
+if user requested 3 to 4 request at the same time,
+like if I give 1 second time and in once second 
+he requested four request so neee to to cancel 
+old request and will reaise lastest one.
+
+second search with no debounceing ??
+
+for that i used abortController with help of 
+abortController I did that.
+and also they said api data can be big so when user try
+to search anyting in input box it should not leg.
+it should very smooth searching so i used useTransition hook 
+for that functionality .
+ ==================================================
+ 🧠 What is the most challenging task you did ??
+last time i got a task build debounceing functionality,
+if user requested 3 to 4 request at the same time,
+like if I give 1 second time and in once second 
+he requested four request so neee to to cancel 
+old request and will reaise lastest one.
+for that i used abortController with help of 
+abortController I did that.
+ and also they said api data can be big so when user try
+ to search anyting in input box it should not leg.
+ it should very smooth searching so i used useTransition hook 
+ for that functionality .
+ ==================================================
+🧠  How to test cross browser completely ?? 
+BrowserStack में क्या-क्या test होता है
+Cross-browser testing
+React app सभी browsers में सही काम कर रहा है 
+या नहीं check किया जाता है
+Browsers example:
+Chrome (latest + old versions)
+Firefox
+Edge
+Safari (Mac / iOS)
+Internet Explorer (legacy support)
+Check: UI rendering, console errors, JS features
+
+Cross-device testing
+React app mobile, tablet, desktop devices पर check करना
+Different screen sizes, resolutions 
+और OS में layout सही है या नहीं
+ 
+ 
+	
+ ==================================================
+ 🧠how CI AND CD Pipeline will work ??
+ 
+ CI (Continuous Integration):
+When developers push code to GitHub or another repository,
+the pipeline automatically runs tests, checks code quality, and creates a build.
+This helps find bugs early.
+
+CD (Continuous Deployment/Delivery):
+After the build and tests pass successfully, the application is automatically
+deployed to the staging or production server.
+
+Simple Workflow
+Developer pushes code to GitHub.
+CI pipeline starts automatically.
+It runs tests and checks the build.
+If everything passes, the CD pipeline deploys the app.
+The latest version becomes available on the server.
+
+Tools commonly used:
+GitHub Actions
+Jenkins
+GitLab CI/CD
+Docker
+AWS / Vercel / Netlify for deployment.
+ ==================================================
+
+
+🧠 what is Agile and Describe Agile/Scrum experience. ?
+Agile software development ka ek way of working hai jisme project
+ko chhote-chhote parts (iterations/sprints) mein complete kiya jata hai,
+instead of sab kuch ek saath end mein deliver karne ke.
+
+Agile is a software development methodology where work is divided into small iterations
+called sprints. Teams collaborate closely, deliver features frequently, collect feedback, 
+and make improvements continuously. It helps teams adapt to changing requirements 
+and deliver value faster
+
+Agile mein common activities:
+Sprint Planning
+Daily Standup Meeting
+Development & Testing
+Sprint Review
+Retrospective
+
+Example
+
+Agar ek e-commerce website banani ho:
+Sprint 1: Login & Signup
+Sprint 2: Product Listing
+Sprint 3: Cart Feature
+Sprint 4: Payment Integration
+
+
+Yes, I have worked in an Agile Scrum environment. We followed two-week sprints where
+tasks were planned during sprint planning meetings. Every day, we had a daily standup
+to discuss progress, blockers, and upcoming work. We used Jira to track user stories 
+and tasks. At the end of each sprint, we participated in sprint reviews to demonstrate
+completed work and retrospectives to discuss what went well and what could be improved.
+This process helped the team collaborate effectively and deliver features on time."
+
+==================================================
+🧠 Why do you want to join Firstsource?
+I am looking for an organization where I can continue to develop my skills,
+work on meaningful projects, 
+and learn from experienced professionals.
+==================================================
+🧠 How do you handle disagreements with senior dev or PM?
+If I disagree with a senior developer or PM, I first try to understand their perspective 
+and the reasons behind their decision. Then I respectfully share my thoughts and explain 
+my concerns with technical or business reasons. I focus on finding the best solution for
+the project rather than proving that I am right. If, after discussion, the team decides 
+to go with a different approach, I support the decision and work towards its successful 
+implementation. I believe open communication and collaboration are important in handling
+disagreements professionally.
+
+
+==============important  ??
+
+hooks ?
+
+Hooks are the backbone of React functional components.
+They allow functional components to 
+use features like state, lifecycle methods, API handling, ui update
+and other React functionalities. 
+
+=> Hooks are special functions in React that allow functional components 
+to use React features like state and lifecycle methods.
+
+useEffect ??
+
+When we need to deal with external sources of data like API calls, 
+timers, or DOM access, we use the useEffect hook.
+
+
+useMemo ??
+
+useMemo is mostly used in two scenarios.
+
+First scenario:
+When we are passing props from parent to child like objects, functions, or arrays.
+On every re-render, the props reference changes. If the reference changes, 
+the child component will also re-render.
+
+To avoid this, we memoize the value like objects, arrays, or function 
+values using useMemo.
+
+It caches the value and returns the same reference on every re-render, 
+so the child component will not re-render unnecessarily.
+
+Second scenario:
+When we have expensive calculations.
+On every re-render, the calculation runs again, 
+and because of this repeated calculation, app performance can be affected.
+
+To avoid this, we cache the expensive value using useMemo,
+and it returns the same cached value on every re-render instead of recalculating again.
+
+
+useCallback ??
+
+useCallback is mostly used when we are passing functions from parent to child component.
+On every re-render, the function reference changes.
+If the function reference changes, the child component will also re-render unnecessarily.
+
+To avoid this, we use useCallback to memoize the function.
+It caches the function and returns the same function reference on every re-render
+ until the dependencies change.
+
+
+Virtual DOM is a lightweight copy of the Real DOM.
+React creates a virtual copy of the UI in memory.
+Whenever state or props change, React first updates the Virtual DOM 
+instead of directly updating the Real DOM.
+
+Then React compares the previous Virtual DOM with the updated Virtual DOM using 
+a process called diffing.
+After comparing, React updates only the changed parts in the Real DOM instead 
+of re-rendering the whole page.
+Because of this, React improves performance and makes UI updates faster.
+
+Reconciliation is the process in which React compares the old Virtual DOM with the new Virtual DOM.
+After comparing, React finds the changed parts and updates only those parts in the Real DOM instead of updating the whole UI.
+
+Because of this, React improves performance and makes rendering faster.
+
+
+How to optimize large React applications?
+
+We can optimize large React applications by reducing unnecessary re-renders 
+and improving performance.
+Some common optimization techniques are:
+
+Using React.memo to prevent unnecessary child re-renders
+Using useMemo for expensive calculations
+Using useCallback for memoizing functions
+Code splitting and lazy loading using React.lazy
+Virtualization for large lists
+Using proper keys in lists
+Debouncing and throttling for search/input handling
+
+
+<img src="image.jpg" loading="lazy" />
+🚀 Isse kya hota hai?
+👉 loading="lazy" ka matlab hai:
+Image tab load hogi jab user uske paas scroll karega
+
+
+
+What is code splitting in react ??
+There will will two type of codeSpliting 
+1. route based code splitting
+2. component based code splitting 
+
+code splitting : 
+when we have some havey component so at the same time if we try to laod all the
+components it will take time to load user experience will be not good beause 
+due to havey component lightweight component will also not loaded fast .
+
+so can do one thing we will do component based code splitting and 
+we will use ==>
+lazy impot and will wrap the heavy component inside the Suspense wihth fallback prop
+
+in laoding time lightweight component will laod fast and for hevy component we will 
+show fallback loding .....
+
+
+
+1. route based code splitting ===> jab tak page par visit nhi hota page load nahi hoga
+2. component based code splitting ===> heavy component hai wo use component based laoding
+ka use kar k laod kar denge jisse loding fast hogi 
+
+
+
+
+javascript shorts ::
+map vs forEach ?? 
+
+map() returns a new array after transformation, while forEach() 
+only iterates over the array and does not return a new array.
+
+let vs var vs const ??
+var is function scoped and can be re-declared.
+let is block scoped and can be updated but not re-declared.
+const is block scoped and cannot be updated or re-declared.
+
+Closure ??
+A closure is a function that can access variables from its outer
+function even after the outer function execution has comleted.
+
+Promise vs async/await ??
+Promise => 
+A Promise is an object that handles asynchronous operations.
+It represents a value that may be available now, later, or never.
+
+A Promise has three states:
+pending
+resolved (fulfilled)
+rejected
+
+Problem with Promises
+When multiple .then() are chained, code can become difficult to read and maintain.
+
+async/await ?? 
+async/await is a cleaner and more readable way to handle asynchronous operations.
+
+It is built on top of Promises.
+async makes a function return a Promise
+await pauses execution until the Promise resolves
+
+
+Event Loop => 
+The Event Loop handles asynchronous tasks in JavaScript by moving callback 
+functions from the callback queue to the call stack when the stack becomes empty.
+
+Hoisting => 
+Hoisting is JavaScript's behavior of moving variable and function declarations 
+to the top of their scope before execution.
+
+
+✔️ Web Accessibility Notes
+Web Accessibility ka matlab hai ki website ya web app ko aise design karna
+ki har user use kar sake, including:
+
+visually impaired users (screen reader use karne wale)
+keyboard-only users
+hearing impaired users
+motor disabilities users
+
+✔️ Important Points
+
+1. Semantic HTML use karo
+Correct HTML tags use karo instead of only divs
+<button>Click me</button>
+<h1>Heading</h1>
+
+❌ Bad:
+<div onclick="click()">Click me</div>
+  
+==> We should always use a correct DOM structure so that the 
+DOM remains meaningful and consistent. Sometimes we use CSS properties
+like flex-direction: row-reverse or order to change the visual layout,
+but the actual DOM structure should still be logical and properly organized.
+
+DOM structure should be correct and meaningful
+CSS can change layout, but not the actual structure
+Good DOM helps in accessibility and SEO in Web Accessibility
+
+
+2. Alt text for images
+Screen readers ke liye important
+<img src="pic.jpg" alt="Profile image of user" />
+
+3. Keyboard navigation support
+User Tab, Enter, Space se navigate kar sake
+<button>Submit</button>
+
+4. Labels for forms
+Har input ke saath label hona chahiye
+<label for="email">Email</label>
+<input id="email" type="email" />
+
+5. ARIA attributes use karo (when needed)
+<button aria-label="Close popup">X</button>
+
+6. Proper color contrast
+Text readable hona chahiye background ke against
+
+
+✔️ Microservices
+
+Microservices is an architecture where a large application is broken into small, 
+independent services.
+Each service handles a specific feature and works independently.
+
+✔️ Example
+
+Instead of one big application, we split it like:
+User Service → login, signup
+Product Service → products data
+Order Service → orders handling
+Payment Service → payments
+
+Each service runs separately and communicates with others via APIs.
+
+✔️ Key Features
+Each service is independent
+Each service can be deployed separately
+Each service can use different technology
+Easy to scale individual parts
+Fault in one service does not break whole system
+
+axios kya hai?
+
+👉 Axios ek third-party library hai
+👉 HTTP requests ko easy aur clean banata hai
+
+Axios use karne ke Benefits ===>
+Automatic JSON Handling
+Axios response ko automatically JSON me convert kar deta hai.
+👉 res.data directly mil jata hai
+👉 we dont need to covert json string to json
+ 
+Axios status code ≥ 400 par automatically error throw karta hai.
+👉 we dont need to check if(!res.ok) 
+Common logic (auth token, logging, error handling) ek hi jagah handle hota hai.
+Component unmount hone par API call cancel kar sakte ho.
+📌 Memory leaks se bachata hai.
+Cleaner & Shorter Syntax
+
+impoort axios from axios // it will defatult export so don't import like import {axios}  
+const res =  await axios.get() // use await
+then axios data === > res.data() // alwasy it will get respons, res, .data
+axios not given res.ok dirrectly you can hanlde the error like error.message
+like this ===> setError(error.message);
+
+Benefits of using Axios over fetch()
+1. Automatic JSON Parsing
+const res = await axios.get(url);
+console.log(res.data);
+2. Cleaner Syntax
+3. Better Error Handling
+4. Request Interceptors 🔥
+
+Automatically attach:
+auth token
+headers
+logging
+
+axios.interceptors.request.use((config) => {
+  config.headers.Authorization = "Bearer token";
+  return config;
+});
+
+6. Base URL Support
+// typeScrpt //
+
+real debonceing aise hoti hai ??/
+
+useEffect(() => {
+  async function fetchProducts() {
+    const url = debouncedSearch
+      ? `https://dummyjson.com/products/search?q=${debouncedSearch}`
+      : `https://dummyjson.com/products`;
+
+    const res = await fetch(url);
+
+    const data = await res.json();
+
+    setProducts(data.products);
+  }
+
+  fetchProducts();
+}, [debouncedSearch]);
+
+/// web md
+
+webMd is completely healthcare based projecct the publish articles
+related to healthcare and all diseases .
+
+and they provide  doctor information  like doctor name, doctor specelity ,
+location , phone number, overview , rating .
+also patient can get appointment from the doctor page there once button. 
+
+also thye are building some internal tools like page builder, cpf tool !
+
+as front end dev I created user interface  for those pages and toools in react.
+and also I did authentication , login ,registration , dashboard pages.
+and some time we got task fix ui bugx in react
+
+
+coxautomove : 
+cox automotive is completely autobile sector projecct
+they proivde flatform to cars delears.
+
+so delears can byu and sell used cars , 
+so a complete system they provide to cars delears from there delar 
+can sale and buy old cars.
+so for that projecct i build user interfae for cars and dashboard pages .
+include forms. login , registration all things 
+
+

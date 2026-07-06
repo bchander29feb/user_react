@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berribot GenAI React Developer — Coding Interview Questions</title>
+  <style>
+    @page { margin: 18mm 16mm; size: A4; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      color: #1a1a1a;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 12mm 14mm;
+    }
+    h1 {
+      font-size: 20pt;
+      color: #0d3b66;
+      border-bottom: 3px solid #0d3b66;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #0d3b66;
+      margin-top: 22px;
+      page-break-after: avoid;
+      border-left: 4px solid #2a9d8f;
+      padding-left: 10px;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #264653;
+      margin-top: 16px;
+      page-break-after: avoid;
+    }
+    .meta {
+      background: #f0f4f8;
+      border: 1px solid #c5d3e0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 14px 0 20px;
+      font-size: 10pt;
+    }
+    .meta strong { color: #0d3b66; }
+    .question {
+      border: 1px solid #dde4ea;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+    }
+    .q-id {
+      font-weight: 700;
+      color: #0d3b66;
+      font-size: 10.5pt;
+    }
+    .tags {
+      font-size: 9pt;
+      color: #555;
+      margin: 4px 0 8px;
+    }
+    .tag {
+      display: inline-block;
+      background: #e8f4f8;
+      color: #0d3b66;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-right: 4px;
+    }
+    .difficulty-easy { border-left: 4px solid #2a9d8f; }
+    .difficulty-medium { border-left: 4px solid #e9c46a; }
+    .difficulty-hard { border-left: 4px solid #e76f51; }
+    pre, code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+    }
+    pre {
+      background: #f7f9fb;
+      border: 1px solid #dde4ea;
+      border-radius: 4px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin: 8px 0;
+    }
+    ul, ol { margin: 6px 0 6px 20px; padding: 0; }
+    li { margin-bottom: 4px; }
+    .eval {
+      background: #fafbfc;
+      border-top: 1px dashed #c5d3e0;
+      margin-top: 10px;
+      padding-top: 8px;
+      font-size: 9.5pt;
+      color: #444;
+    }
+    .eval strong { color: #264653; }
+    .toc { columns: 2; font-size: 9.5pt; }
+    .toc li { break-inside: avoid; }
+    .footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid #dde4ea;
+      font-size: 9pt;
+      color: #666;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin: 10px 0;
+    }
+    th, td {
+      border: 1px solid #dde4ea;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: #f0f4f8; color: #0d3b66; }
+  </style>
+</head>
+<body>
+
+<h1>Berribot GenAI React Developer<br/>Coding Interview Question Bank</h1>
+
+<div class="meta">
+  <strong>Role:</strong> React Developer (GenAI) — 4+ Years Experience<br/>
+  <strong>Client / Partner:</strong> Berribot (via Firstsource)<br/>
+  <strong>Stack Context:</strong> React, TypeScript, OpenAI/LLM APIs, real-time chat, video interview &amp; proctoring UIs<br/>
+  <strong>Total Questions:</strong> 35 coding-focused questions across 8 sections<br/>
+  <strong>Recommended Duration:</strong> 90–120 minutes (pick 4–6 live coding + 2 design questions)
+</div>
+
+<h2>Table of Contents</h2>
+<ol class="toc">
+  <li>React Core &amp; Advanced Patterns (Q1–Q5)</li>
+  <li>TypeScript &amp; Type-Safe React (Q6–Q8)</li>
+  <li>State Management &amp; Data Fetching (Q9–Q12)</li>
+  <li>GenAI / LLM Frontend Integration (Q13–Q18)</li>
+  <li>Real-Time, Chat &amp; Interview UI (Q19–Q23)</li>
+  <li>Performance, Security &amp; Accessibility (Q24–Q27)</li>
+  <li>Testing &amp; Debugging (Q28–Q30)</li>
+  <li>Frontend System Design (Coding Components) (Q31–Q35)</li>
+</ol>
+
+<h2>Section 1 — React Core &amp; Advanced Patterns</h2>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q1. Fix the Infinite Re-render Bug</div>
+  <div class="tags"><span class="tag">React</span><span class="tag">Hooks</span><span class="tag">Debugging</span></div>
+  <p>Given this component that fetches candidate interview status, it causes an infinite loop. Identify the bug and rewrite the component correctly.</p>
+  <pre>function InterviewStatus({ candidateId }: { candidateId: string }) {
+  const [status, setStatus] = useState&lt;string | null&gt;(null);
+
+  useEffect(() => {
+    fetch(`/api/candidates/${candidateId}/status`)
+      .then(res => res.json())
+      .then(data => setStatus(data.status));
+  });
+
+  return &lt;div&gt;Status: {status ?? 'Loading...'}&lt;/div&gt;;
+}</pre>
+  <p><strong>Follow-up:</strong> Add abort/cleanup for in-flight requests when <code>candidateId</code> changes or the component unmounts.</p>
+  <div class="eval"><strong>Evaluate:</strong> Identifies missing dependency array; adds <code>[candidateId]</code>; implements <code>AbortController</code>; avoids stale closure issues.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q2. Build a Reusable &lt;DebouncedSearch /&gt; Component</div>
+  <div class="tags"><span class="tag">React</span><span class="tag">Custom Hooks</span><span class="tag">Performance</span></div>
+  <p>Implement a search input that debounces user typing by 400ms before calling <code>onSearch(query: string)</code>. Requirements:</p>
+  <ul>
+    <li>Show a loading indicator while a debounced search is pending</li>
+    <li>Cancel pending debounce on unmount</li>
+    <li>Do not call <code>onSearch</code> for empty strings after trim</li>
+    <li>Extract debounce logic into a reusable hook <code>useDebouncedValue</code></li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Clean hook separation, proper cleanup with <code>useEffect</code>/<code>clearTimeout</code>, controlled input pattern, TypeScript props interface.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q3. Implement a Compound Component &lt;Tabs&gt;</div>
+  <div class="tags"><span class="tag">React Patterns</span><span class="tag">Context</span><span class="tag">Composition</span></div>
+  <p>Build a compound component API like:</p>
+  <pre>&lt;Tabs defaultValue="overview"&gt;
+  &lt;Tabs.List&gt;
+    &lt;Tabs.Trigger value="overview"&gt;Overview&lt;/Tabs.Trigger&gt;
+    &lt;Tabs.Trigger value="transcript"&gt;Transcript&lt;/Tabs.Trigger&gt;
+  &lt;/Tabs.List&gt;
+  &lt;Tabs.Panel value="overview"&gt;...&lt;/Tabs.Panel&gt;
+  &lt;Tabs.Panel value="transcript"&gt;...&lt;/Tabs.Panel&gt;
+&lt;/Tabs&gt;</pre>
+  <p>Support keyboard navigation (Arrow keys, Home/End), ARIA roles (<code>tablist</code>, <code>tab</code>, <code>tabpanel</code>), and controlled/uncontrolled modes.</p>
+  <div class="eval"><strong>Evaluate:</strong> Context design, accessibility awareness, polymorphic children handling, no prop-drilling.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q4. Optimize a Heavy List with Virtualization Logic</div>
+  <div class="tags"><span class="tag">React</span><span class="tag">Performance</span><span class="tag">Algorithms</span></div>
+  <p>Write a function <code>getVisibleRange(scrollTop, containerHeight, itemHeight, totalItems, overscan = 3)</code> that returns <code>{ startIndex, endIndex }</code> for a virtualized interview transcript list with 10,000+ messages. Then wire it into a minimal React list component that only renders visible rows.</p>
+  <div class="eval"><strong>Evaluate:</strong> Correct index math, overscan handling, scroll event throttling/RAF, stable row keys, avoids re-render of entire list on scroll.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q5. Refactor Class Logic to Hooks + Fix Stale State</div>
+  <div class="tags"><span class="tag">React</span><span class="tag">Refactoring</span><span class="tag">useReducer</span></div>
+  <p>Convert this proctoring alert manager from class component to functional component with hooks. Fix the stale <code>alerts.length</code> bug when multiple alerts fire within the same event tick.</p>
+  <pre>class AlertManager extends React.Component {
+  state = { alerts: [] };
+
+  addAlert = (alert) => {
+    this.setState({ alerts: [...this.state.alerts, alert] });
+    if (this.state.alerts.length >= 3) this.props.onThreshold();
+  };
+
+  render() {
+    return this.props.children(this.state.alerts, this.addAlert);
+  }
+}</pre>
+  <div class="eval"><strong>Evaluate:</strong> Uses functional updater or <code>useReducer</code>; threshold check uses updated state; render-prop or custom hook API preserved.</div>
+</div>
+
+<h2>Section 2 — TypeScript &amp; Type-Safe React</h2>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q6. Type a Polymorphic &lt;Button&gt; Component</div>
+  <div class="tags"><span class="tag">TypeScript</span><span class="tag">Generics</span><span class="tag">React</span></div>
+  <p>Implement <code>Button&lt;C extends React.ElementType = 'button'&gt;</code> that:</p>
+  <ul>
+    <li>Defaults to <code>&lt;button&gt;</code> but accepts <code>as="a"</code> or <code>as={Link}</code></li>
+    <li>Infers correct props for the underlying element (e.g., <code>href</code> for anchor)</li>
+    <li>Supports <code>variant: 'primary' | 'ghost'</code> and <code>loading?: boolean</code></li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Uses <code>ComponentPropsWithoutRef</code>, discriminated props, no <code>any</code>, correct ref forwarding optional bonus.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q7. Build a Type-Safe API Client Wrapper</div>
+  <div class="tags"><span class="tag">TypeScript</span><span class="tag">Fetch</span><span class="tag">API Design</span></div>
+  <p>Given endpoint definitions:</p>
+  <pre>const routes = {
+  getCandidate: { method: 'GET', path: '/candidates/:id', response: Candidate },
+  scheduleInterview: { method: 'POST', path: '/interviews', body: SchedulePayload, response: Interview },
+} as const;</pre>
+  <p>Implement <code>api.getCandidate({ id: '123' })</code> and <code>api.scheduleInterview({ body: {...} })</code> with compile-time path param validation and typed responses. Handle HTTP errors with a typed <code>ApiError</code> class.</p>
+  <div class="eval"><strong>Evaluate:</strong> Template literal path parsing or mapped types, generics, runtime validation awareness, error typing.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q8. Discriminated Union for Async UI States</div>
+  <div class="tags"><span class="tag">TypeScript</span><span class="tag">State Machines</span><span class="tag">React</span></div>
+  <p>Model LLM response state as a discriminated union:</p>
+  <pre>type LlmState =
+  | { status: 'idle' }
+  | { status: 'streaming'; partialText: string }
+  | { status: 'success'; text: string; tokensUsed: number }
+  | { status: 'error'; message: string; retryable: boolean };</pre>
+  <p>Write a <code>renderLlmState(state: LlmState): ReactNode</code> function that exhaustively handles all cases (no default fall-through). Refactor if a new <code>cancelled</code> state is added — TypeScript should force an update.</p>
+  <div class="eval"><strong>Evaluate:</strong> Exhaustive <code>switch</code>, never uses unsafe optional chaining across states, understands narrowing.</div>
+</div>
+
+<h2>Section 3 — State Management &amp; Data Fetching</h2>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q9. Implement Optimistic UI for Message Send</div>
+  <div class="tags"><span class="tag">React Query</span><span class="tag">Optimistic Updates</span><span class="tag">Chat</span></div>
+  <p>Using TanStack Query (or raw fetch if preferred), implement sending a WhatsApp-style recruiter message with:</p>
+  <ul>
+    <li>Optimistic append to message list with temporary ID</li>
+    <li>Rollback on failure and show retry affordance</li>
+    <li>Replace temp ID with server ID on success</li>
+    <li>Prevent duplicate sends while mutation is in-flight</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Cache update strategy, rollback, idempotency awareness, UX for failure states.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q10. Context vs. Zustand — When and How</div>
+  <div class="tags"><span class="tag">State Management</span><span class="tag">Architecture</span><span class="tag">Coding</span></div>
+  <p><strong>Coding task:</strong> A proctoring dashboard has: live alerts (high frequency), user preferences (low frequency), and interview session metadata. Implement state so alert updates do not re-render the entire dashboard tree. Provide code for store setup (Zustand/Context+selectors) and show which slices subscribe where.</p>
+  <div class="eval"><strong>Evaluate:</strong> Selector usage, separation of fast vs. slow state, avoids monolithic context, measurable re-render reduction approach.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q11. Build a Custom <code>useInterviewSession</code> Hook</div>
+  <div class="tags"><span class="tag">Custom Hooks</span><span class="tag">WebSocket</span><span class="tag">State Machine</span></div>
+  <p>Implement a hook managing interview session lifecycle:</p>
+  <ul>
+    <li>States: <code>connecting | live | reconnecting | ended | error</code></li>
+    <li>WebSocket connection with exponential backoff (max 5 retries)</li>
+    <li>Heartbeat ping every 30s; mark session stale if no pong in 10s</li>
+    <li>Expose <code>sendEvent</code>, <code>lastEvent</code>, <code>connectionQuality</code></li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Cleanup on unmount, backoff logic, state machine clarity, testable pure helpers extracted.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q12. Pagination + Infinite Scroll with Cursor</div>
+  <div class="tags"><span class="tag">React Query</span><span class="tag">Pagination</span><span class="tag">Coding</span></div>
+  <p>Implement infinite scroll for interview recordings using cursor-based pagination (<code>nextCursor</code>). Requirements:</p>
+  <ul>
+    <li>Fetch next page when sentinel enters viewport (Intersection Observer)</li>
+    <li>Deduplicate items if cursor overlaps</li>
+    <li>Support "Refresh" that resets cache but preserves scroll position option</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> <code>useInfiniteQuery</code> or equivalent, observer cleanup, dedupe by ID, loading/error/footer states.</div>
+</div>
+
+<h2>Section 4 — GenAI / LLM Frontend Integration</h2>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q13. Stream LLM Response with SSE in React</div>
+  <div class="tags"><span class="tag">GenAI</span><span class="tag">SSE</span><span class="tag">Streaming</span></div>
+  <p>Implement a <code>useStreamCompletion(prompt: string)</code> hook consuming Server-Sent Events from <code>/api/completions/stream</code>. Each event is JSON: <code>{ delta: string }</code> or <code>{ done: true, usage: { tokens: number } }</code>.</p>
+  <ul>
+    <li>Accumulate streamed text incrementally</li>
+    <li>Support abort via <code>AbortController</code> (Stop button)</li>
+    <li>Handle network drop mid-stream with partial content preserved</li>
+    <li>Throttle UI updates to max 30fps for long streams</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> ReadableStream/SSE parsing, abort handling, RAF/throttle, memory-safe string concat for long outputs.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q14. Build a Chat UI with Markdown + Code Highlighting</div>
+  <div class="tags"><span class="tag">GenAI</span><span class="tag">Chat UI</span><span class="tag">Security</span></div>
+  <p>Implement <code>&lt;ChatMessage role="assistant" content={markdown}&gt;</code> that:</p>
+  <ul>
+    <li>Renders Markdown safely (XSS-safe — no raw HTML injection)</li>
+    <li>Syntax-highlights fenced code blocks</li>
+    <li>Shows a "Copy code" button per block</li>
+    <li>Auto-scrolls to latest message unless user scrolled up (show "Jump to latest" pill)</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Sanitization strategy (rehype-sanitize or equivalent), scroll lock UX, component memoization for long threads.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q15. Token Budget UI &amp; Truncation Strategy</div>
+  <div class="tags"><span class="tag">GenAI</span><span class="tag">UX</span><span class="tag">Algorithms</span></div>
+  <p>Write a function <code>buildPromptMessages(history, systemPrompt, maxTokens)</code> that:</p>
+  <ul>
+    <li>Always includes the system prompt and latest user message</li>
+    <li>Fills remaining token budget with most recent prior turns (FIFO from end)</li>
+    <li>Estimates tokens as <code>Math.ceil(text.length / 4)</code> (mock tokenizer)</li>
+    <li>Returns messages array + metadata: <code>{ droppedCount, estimatedTokens }</code></li>
+  </ul>
+  <p>Build a small React panel showing token usage bar that turns yellow at 80% and red at 95%.</p>
+  <div class="eval"><strong>Evaluate:</strong> Correct truncation priority, edge cases (single huge message), clear UI feedback.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q16. Structured JSON Output Renderer</div>
+  <div class="tags"><span class="tag">GenAI</span><span class="tag">JSON Schema</span><span class="tag">React</span></div>
+  <p>LLM returns interview evaluation JSON:</p>
+  <pre>{
+  "overallScore": 78,
+  "competencies": [{ "name": "Communication", "score": 8, "evidence": "..." }],
+  "recommendation": "hire" | "hold" | "reject",
+  "flags": ["late_join", "tab_switch"]
+}</pre>
+  <p>Validate with Zod (or manual type guard), render a score card UI, and gracefully handle malformed partial JSON during streaming (progressive parse or fallback skeleton).</p>
+  <div class="eval"><strong>Evaluate:</strong> Runtime validation, safe parse, streaming partial JSON strategy, accessible score visualization.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q17. Multi-Model Provider Abstraction (Frontend)</div>
+  <div class="tags"><span class="tag">GenAI</span><span class="tag">Architecture</span><span class="tag">TypeScript</span></div>
+  <p>Design and implement a frontend service layer:</p>
+  <pre>interface CompletionProvider {
+  stream(request: CompletionRequest): AsyncIterable&lt;CompletionChunk&gt;;
+  complete(request: CompletionRequest): Promise&lt;CompletionResult&gt;;
+}</pre>
+  <p>Provide <code>OpenAIProvider</code> and <code>AzureOpenAIProvider</code> implementations (mock fetch). Switch providers via config without changing UI components. Include retry for 429 with Retry-After header respect.</p>
+  <div class="eval"><strong>Evaluate:</strong> Interface segregation, async iterator usage, retry/backoff, UI decoupled from vendor SDK.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q18. Prompt Template Editor with Variable Injection</div>
+  <div class="tags"><span class="tag">GenAI</span><span class="tag">Forms</span><span class="tag">React</span></div>
+  <p>Build a prompt editor component supporting <code>{{candidateName}}</code>, <code>{{jobTitle}}</code> placeholders.</p>
+  <ul>
+    <li>Highlight unresolved variables in red, resolved in green (live preview panel)</li>
+    <li>Prevent submission if required variables are missing</li>
+    <li>Store template + variable map separately (don't mutate template string in state)</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Parsing placeholders with regex, controlled form design, preview sync, validation UX.</div>
+</div>
+
+<h2>Section 5 — Real-Time, Chat &amp; Interview UI</h2>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q19. WebRTC Video Tile Layout Algorithm</div>
+  <div class="tags"><span class="tag">WebRTC</span><span class="tag">CSS</span><span class="tag">Layout</span></div>
+  <p>Write a function <code>computeGrid(participantCount: number): { cols: number; rows: number }</code> that picks the most square-like grid for 1–12 participants. Implement a React <code>&lt;VideoGrid streams={...} /&gt;</code> that applies CSS Grid and highlights the active speaker (prop: <code>activeSpeakerId</code>).</p>
+  <div class="eval"><strong>Evaluate:</strong> Layout algorithm correctness, responsive CSS, active speaker border without layout shift.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q20. Implement Typing Indicator &amp; Read Receipts</div>
+  <div class="tags"><span class="tag">WebSocket</span><span class="tag">Chat</span><span class="tag">UX</span></div>
+  <p>In a recruiter–candidate chat, implement:</p>
+  <ul>
+    <li>Typing indicator debounced: emit <code>typing:start</code> immediately, <code>typing:stop</code> after 2s idle</li>
+    <li>Show "Candidate is typing..." with animated dots</li>
+    <li>Read receipts: double-check icon when message <code>readAt</code> is set</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Event debouncing, WebSocket message schema, minimal broadcast traffic, accessible status text.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q21. Proctoring Alert Toast Queue</div>
+  <div class="tags"><span class="tag">Interview</span><span class="tag">UI</span><span class="tag">State</span></div>
+  <p>Implement an alert queue for proctoring events (face not detected, multiple voices, tab switch):</p>
+  <ul>
+    <li>Max 3 visible toasts; queue others</li>
+    <li>Critical alerts (tab switch) preempt lower-severity alerts</li>
+    <li>Auto-dismiss after 5s except critical (sticky until acknowledged)</li>
+    <li>Do not lose alerts on rapid burst (50/sec stress case — batch or coalesce identical alerts within 1s window)</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Priority queue logic, coalescing, React portal usage optional, no memory leak on burst.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q22. Media Permission &amp; Device Selector Component</div>
+  <div class="tags"><span class="tag">Media API</span><span class="tag">React</span><span class="tag">Interview</span></div>
+  <p>Build <code>&lt;MediaSetup /&gt;</code> for pre-interview checks:</p>
+  <ul>
+    <li>Request camera/mic permissions; show actionable errors (denied, not found, in use)</li>
+    <li>Enumerate devices; allow switching camera/mic before joining</li>
+    <li>Live preview with audio level meter (AnalyserNode)</li>
+    <li>Disable "Join" until both permissions granted and preview active</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> getUserMedia error mapping, devicechange listener, stream cleanup on unmount, UX copy for failures.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q23. Timer Hook with Drift Correction</div>
+  <div class="tags"><span class="tag">Hooks</span><span class="tag">Timing</span><span class="tag">Interview</span></div>
+  <p>Implement <code>useCountdown(deadlineMs: number)</code> for timed interview sections:</p>
+  <ul>
+    <li>Display mm:ss, call <code>onExpire</code> once at zero</li>
+    <li>Correct drift using <code>Date.now()</code> vs interval counting</li>
+    <li>Pause/resume support without resetting remaining time incorrectly</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Drift correction formula, pause accumulators, no double onExpire, background tab behavior awareness.</div>
+</div>
+
+<h2>Section 6 — Performance, Security &amp; Accessibility</h2>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q24. Diagnose and Fix Re-render Storm</div>
+  <div class="tags"><span class="tag">Performance</span><span class="tag">React Profiler</span><span class="tag">Debugging</span></div>
+  <p>Given a parent passing inline objects/functions causing 200+ child re-renders per keystroke in a chat composer, identify hotspots and refactor using <code>memo</code>, <code>useCallback</code>, <code>useMemo</code> — but only where justified. Explain which "optimizations" you would NOT apply and why.</p>
+  <div class="eval"><strong>Evaluate:</strong> Avoids cargo-cult memoization; stable references where needed; splits context; mentions React Compiler as modern alternative.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q25. Secure Handling of API Keys &amp; PII in Frontend</div>
+  <div class="tags"><span class="tag">Security</span><span class="tag">GenAI</span><span class="tag">Coding Review</span></div>
+  <p><strong>Coding review task:</strong> Audit this code and rewrite it securely:</p>
+  <pre>const openai = new OpenAI({ apiKey: import.meta.env.VITE_OPENAI_KEY });
+// sends candidate resume + Aadhaar last 4 digits directly from browser</pre>
+  <p>Provide corrected architecture (BFF/proxy), redact PII in logs, and implement a <code>sanitizeForLlm(text)</code> utility that masks emails, phone numbers, and ID patterns before display in UI logs.</p>
+  <div class="eval"><strong>Evaluate:</strong> No secrets in client bundle, server-side proxy, regex redaction limits acknowledged, CSP mention bonus.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q26. Accessible Modal Focus Trap</div>
+  <div class="tags"><span class="tag">A11y</span><span class="tag">React</span><span class="tag">DOM</span></div>
+  <p>Implement <code>&lt;Modal open onClose&gt;</code> with:</p>
+  <ul>
+    <li>Focus trap (Tab cycles inside modal)</li>
+    <li>Return focus to trigger on close</li>
+    <li>Escape to close; click outside optional prop</li>
+    <li><code>aria-modal="true"</code>, labelled by title, scroll lock on body</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Focusable element query, keydown handler, focus restore ref, body overflow lock cleanup.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q27. Code-Split Route with Loading Boundaries</div>
+  <div class="tags"><span class="tag">Performance</span><span class="tag">React Router</span><span class="tag">Suspense</span></div>
+  <p>Configure lazy routes for a Berribot admin app: Dashboard (light), InterviewAnalytics (heavy charts), ProctorReview (heavy video). Implement route-based splitting, error boundary per route, retry on chunk load failure, and prefetch on sidebar hover.</p>
+  <div class="eval"><strong>Evaluate:</strong> <code>React.lazy</code> + Suspense, dynamic import retry pattern, hover prefetch without duplicate fetch, error boundary fallback UI.</div>
+</div>
+
+<h2>Section 7 — Testing &amp; Debugging</h2>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q28. Test a Streaming Hook with MSW</div>
+  <div class="tags"><span class="tag">Testing</span><span class="tag">MSW</span><span class="tag">GenAI</span></div>
+  <p>Write tests for <code>useStreamCompletion</code> (from Q13) using MSW or mock fetch:</p>
+  <ul>
+    <li>Happy path: deltas assemble into final string</li>
+    <li>Abort mid-stream leaves partial text + idle state</li>
+    <li>Server 500 sets error state with retryable flag</li>
+  </ul>
+  <div class="eval"><strong>Evaluate:</strong> Async test patterns (<code>waitFor</code>), readable stream mock, act() usage, no flaky timers.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q29. Component Test: Interview Consent Flow</div>
+  <div class="tags"><span class="tag">Testing Library</span><span class="tag">React</span><span class="tag">Forms</span></div>
+  <p>Test <code>&lt;InterviewConsent /&gt;</code> where user must check 3 checkboxes and click "I Agree" (disabled until all checked). Assert keyboard-only completion, aria-checked states, and that agree callback fires exactly once.</p>
+  <div class="eval"><strong>Evaluate:</strong> User-event over fireEvent, accessible queries (role/name), no implementation-detail selectors.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q30. Debug Production-Only Hydration Mismatch</div>
+  <div class="tags"><span class="tag">SSR</span><span class="tag">Debugging</span><span class="tag">Next.js</span></div>
+  <p>This component throws hydration error in production:</p>
+  <pre>function Timestamp() {
+  return &lt;span&gt;{new Date().toLocaleTimeString()}&lt;/span&gt;;
+}</pre>
+  <p>Fix it. Then extend: render relative time ("3 minutes ago") that updates every minute without causing hydration issues in a Next.js App Router setup.</p>
+  <div class="eval"><strong>Evaluate:</strong> Client-only render pattern, suppressHydrationWarning when appropriate, interval cleanup, SSR/client time skew handling.</div>
+</div>
+
+<h2>Section 8 — Frontend System Design (Coding Components)</h2>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q31. Design + Code: AI Interview Copilot Panel</div>
+  <div class="tags"><span class="tag">System Design</span><span class="tag">GenAI</span><span class="tag">React</span></div>
+  <p>Architect a docked copilot panel for live interviews that suggests follow-up questions based on transcript chunks.</p>
+  <p><strong>Deliver in 25 min:</strong> component tree diagram (text ok), state ownership, API contract, and implement the core shell: transcript feed + suggestion list + "Insert question" action.</p>
+  <div class="eval"><strong>Evaluate:</strong> Separation of concerns, chunking strategy, rate limiting UI, failure degradation (copilot offline banner).</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q32. Design + Code: Multi-Tenant Recruiter Dashboard Widget</div>
+  <div class="tags"><span class="tag">System Design</span><span class="tag">RBAC</span><span class="tag">React</span></div>
+  <p>Build a configurable dashboard widget framework:</p>
+  <ul>
+    <li>Widgets: <code>ActiveInterviews</code>, <code>CandidatePipeline</code>, <code>BotCallStats</code></li>
+    <li>Tenant-specific enabled widgets from API</li>
+    <li>Lazy load widget code; skeleton per widget; isolated error boundaries</li>
+  </ul>
+  <p>Implement registry pattern: <code>registerWidget({ id, loader, permissions })</code>.</p>
+  <div class="eval"><strong>Evaluate:</strong> Extensible registry, permission gating, lazy loading map, avoids importing all widgets upfront.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q33. Offline-First Draft Messages (IndexedDB)</div>
+  <div class="tags"><span class="tag">Offline</span><span class="tag">IndexedDB</span><span class="tag">Chat</span></div>
+  <p>Implement draft message persistence for recruiter chat:</p>
+  <ul>
+    <li>Autosave draft per conversation ID to IndexedDB every 500ms</li>
+    <li>Restore on reload; clear on successful send</li>
+    <li>Sync status indicator: "Draft saved locally" / "Sync pending"</li>
+  </ul>
+  <p>Provide hook <code>usePersistentDraft(conversationId)</code> and explain conflict handling if server message arrived while offline.</p>
+  <div class="eval"><strong>Evaluate:</strong> IDB wrapper or idb-keyval, debounced writes, schema versioning mention, conflict UX.</div>
+</div>
+
+<div class="question difficulty-medium">
+  <div class="q-id">Q34. Feature Flag Driven UI (Runtime)</div>
+  <div class="tags"><span class="tag">Feature Flags</span><span class="tag">React</span><span class="tag">Architecture</span></div>
+  <p>Implement <code>FeatureFlagProvider</code> fetching flags from <code>/api/flags</code> with 60s stale-while-revalidate. Components use <code>useFlag('proctoring.v2')</code>. Flag changes should not remount entire app. Include typed flag definitions and fallback defaults for offline.</p>
+  <div class="eval"><strong>Evaluate:</strong> Context + selector, SWR pattern, type-safe flag keys, suspense vs skeleton choice.</div>
+</div>
+
+<div class="question difficulty-hard">
+  <div class="q-id">Q35. End-to-End Mini App (Capstone — 45 min)</div>
+  <div class="tags"><span class="tag">Capstone</span><span class="tag">GenAI</span><span class="tag">React</span></div>
+  <p><strong>Build:</strong> "Berri Interview Assistant" — a single-page React app where recruiter pastes a job description, clicks "Generate Questions", streams 5 interview questions from a mock LLM endpoint, lets recruiter edit/reorder (drag optional), and export as JSON.</p>
+  <p><strong>Must include:</strong> TypeScript, loading/error/streaming states, abort, basic a11y, one unit test for the prompt builder utility.</p>
+  <div class="eval"><strong>Evaluate:</strong> End-to-end ownership, pragmatic scope cutting, code organization, UX polish under time pressure.</div>
+</div>
+
+<h2>Interviewer Quick Reference</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Level</th>
+      <th>Suggested Live Coding Set (90 min)</th>
+      <th>Focus Areas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Solid 4 YOE</td>
+      <td>Q2 + Q9 + Q13 + Q26</td>
+      <td>Hooks, data fetching, GenAI streaming, a11y</td>
+    </tr>
+    <tr>
+      <td>Strong 4–6 YOE</td>
+      <td>Q3 + Q13 + Q17 + Q21 + Q31</td>
+      <td>Patterns, LLM integration, real-time UI, design</td>
+    </tr>
+    <tr>
+      <td>Deep Senior Signal</td>
+      <td>Q11 + Q17 + Q27 + Q32 + Q35 (scoped)</td>
+      <td>Architecture, resilience, extensibility</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Scoring Rubric (Per Question)</h3>
+<ul>
+  <li><strong>1 — Insufficient:</strong> Cannot start without heavy hints; major gaps in React fundamentals.</li>
+  <li><strong>2 — Developing:</strong> Partial solution; misses edge cases, cleanup, or types.</li>
+  <li><strong>3 — Meets Bar:</strong> Working solution with tests/UX for main path; reasonable trade-offs explained.</li>
+  <li><strong>4 — Exceeds:</strong> Production-quality code; proactive on a11y, security, performance; clean abstractions.</li>
+</ul>
+
+<h3>Berribot Domain Signals to Probe</h3>
+<ul>
+  <li>High-volume recruiter workflows (async chat, call bots, interview scheduling UIs)</li>
+  <li>Video/proctoring UX under stress (alert fatigue, permission failures, low bandwidth)</li>
+  <li>LLM features that are safe for enterprise hiring (PII, bias awareness, human-in-the-loop)</li>
+  <li>Integration with Python/Celery backends via REST/WebSocket — sensible frontend contracts</li>
+</ul>
+
+<div class="footer">
+  Berribot GenAI React Developer — Coding Interview Question Bank<br/>
+  Prepared for Firstsource interview panel · Confidential · June 2026
+</div>
+
+</body>
+</html>

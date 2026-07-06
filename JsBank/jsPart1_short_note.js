@@ -201,10 +201,12 @@ Callback Hell?
 Event Loop Execution Order?
 setTimeout Output Questions?
 Promise Output Questions?
+
 7. Browser & DOM
 DOM
 querySelector vs getElementById
 Event Delegation
+Event Bubbling
 Event Bubbling
 Event Capturing
 stopPropagation()
@@ -219,6 +221,7 @@ Render Blocking Resources
 Lazy Loading
 Preload vs Prefetch
 Browser Storage Internals
+
 8. Storage & Memory
 LocalStorage
 SessionStorage
@@ -232,6 +235,7 @@ Closures
 Detached DOM Nodes
 WebSocket Connections
 Uncleaned useEffect
+
 9. Security
 XSS
 CSRF
@@ -247,11 +251,55 @@ localStorage vs Cookies for JWT?
 Refresh Token Flow?
 How to Secure React App?
 How to Prevent XSS?
+
+
 10. React Fundamentals
-Lifecycle Methods
+React Task :
+Product Listing (search + filter + sort)
+Debounce Search
+Debounce + AbortController
+Dynamic Form
+Multi Step Form
+Form Validation + POST API
+Todo CRUD
+Accordion
+Pagination
+Server Side Pagination
+Infinite Scroll
+Virtualization
+Dark Theme (Context API)
+Custom Hook (useWindowResize)
+Reusable Button
+Reusable Input
+Reusable Modal
+Login/Register Auth
+Protected Routes
+Role Based Routes
+Cascading Dropdown
+Add To Cart Flow
+React Router Complete Setup
+Loader + useLoaderData
+Dismissible Notifications
+React.memo Optimization
+useMemo Filtering Project
+useCallback Parent→Child Optimization
+useActionState Form
+useFormStatus
+useOptimistic
+useTransition
+Event Delegation
+Debounce (JS)
+Throttle (JS)
+AbortController
+Large API Data Handling
+E-commerce Mini Project
+Authentication Dashboard
+
+
+Fundamentals ::
+Lifecycle Methods / React Rendering Cycle
 Class Components
 Functional Components
-React Rendering Cycle
 Reconciliation
 Virtual DOM
 React Fiber
@@ -264,7 +312,8 @@ Prop Drilling
 Context API
 Redux
 Zustand
-11. React Hooks
+
+React Hooks
 useState
 useEffect
 useRef
@@ -280,7 +329,8 @@ useRef vs useState?
 useMemo vs useCallback?
 Cleanup Function?
 Infinite Re-render Loop?
-12. React Advanced
+
+ React Advanced
 HOC
 Render Props
 Compound Components
@@ -298,7 +348,8 @@ Actions API
 useOptimistic
 useTransition
 useDeferredValue
-13. React Performance
+
+React Performance
 Why React Re-renders
 React.memo
 useMemo
@@ -317,7 +368,8 @@ Optimize Large Table?
 Optimize Large Forms?
 Prevent Unnecessary Re-renders?
 Optimize Dashboard?
-14. State Management
+
+State Management
 Context API
 Redux Toolkit
 Redux Middleware
@@ -334,7 +386,8 @@ NEW
 React Query (TanStack Query)
 Server State vs Client State
 Cache Invalidation
-15. React Router
+
+React Router
 BrowserRouter
 Routes
 Route Params
@@ -344,7 +397,8 @@ Nested Routes
 Lazy Routes
 Protected Routes
 Role Based Routes
-16. API Handling
+
+11. API Handling
 Fetch API
 Axios
 Axios Interceptors
@@ -359,7 +413,8 @@ Loading State?
 Error State?
 Pagination?
 Infinite Scroll?
-17. Authentication & Authorization
+
+12. Authentication & Authorization
 Build Complete Auth Flow
 Login
 Logout
@@ -374,7 +429,8 @@ Context Structure
 AuthContext
 ThemeContext
 NotificationContext
-18. Real React Projects (Interview Favorite)
+
+13. Real React Projects (Interview Favorite)
 Auth Dashboard
 Login
 Register
@@ -401,7 +457,8 @@ CRUD
 Role Management
 Search
 Filters
-19. Frontend System Design
+
+14. Frontend System Design
 Scalable Dashboard
 Infinite Scroll
 Chat Application
@@ -420,7 +477,7 @@ Design E-commerce Search
 Design Notification Service
 Design URL Shortener Frontend
 
-20. React Interview Coding Questions
+15. React Interview Coding Questions
 Todo CRUD
 Debounced Search
 Pagination

@@ -1,0 +1,18 @@
+<script>
+  const items = [
+    { id: 1, category: "fruit", name: "Apple" },
+    { id: 2, category: "fruit", name: "Banana" },
+    { id: 3, category: "vegetable", name: "Carrot" },
+    { id: 4, category: "vegetable", name: "Spinach" },
+  ];
+  let result = items.reduce((acc, fruits) => {
+    if (!acc[fruits.category]) {
+      acc[fruits.category] = [];
+    }
+    acc[fruits.category].push(fruits.name);
+
+    return acc;
+  }, {});
+
+  console.log(result);
+</script>

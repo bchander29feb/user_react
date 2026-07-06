@@ -1,24 +1,20 @@
-interface propsType {
-  myname: string;
-  age: number;
+interface ObjProps {
+  namevar: string;
+  array: (number | string | boolean)[];
   obj: {
     name: string;
-    age?: number;
+    age: number;
     isActive: boolean;
   };
-  getName: (myname: string) => void;
 
-  arr: (string | number | boolean)[];
-
-  arryObj: {
-    department: string;
-    sal: number;
+  arrayObj: {
     name: string;
-    senior: boolean;
-  }[];
+    age: number;
+    active: boolean;
+  };
 }
 
-const Home = ({ myname, age, obj, getName, arryObj }: propsType) => {
+const Home = () => {
   return (
     <>
       <h1>

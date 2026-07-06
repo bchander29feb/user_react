@@ -1,0 +1,735 @@
+🔥 React Interview Notes
+
+==================================================
+🧠 how can we clear the cache from useMemo ??
+
+items same rahe ✅
+
+const [counter, setCounter] = useState(0);
+
+const result = useMemo(() => {
+  console.log("useMemo ran");
+  return expensiveCalculation(items);
+}, [items, counter]);
+
+Button click karo ✅
+counter change hoga ✅
+
+<button onClick={() => setCounter(c => c + 1)}>
+  Refresh
+</button>
+
+Item same rahe, phir bhi cache jaisi memoized value ko refresh karwana 
+ho to ek counter state bana sakte hain. Button click par counter update
+hoga aur useMemo dobara run ho jayega.
+
+==================================================
+
+🧠 Class Components vs Functional Components  ??
+
+  Class Components
+	ES6 class se bante hain
+	render() method required
+	State ke liye this.state use hota hai
+	Lifecycle methods (componentDidMount, etc.) hote hain
+	this keyword use karna padta hai	
+
+  Functional Components
+	Simple JavaScript functions hote hain
+	Direct JSX return karte hain
+	State ke liye useState hook use hota hai
+	useEffect lifecycle handle karta hai
+	Modern React ka recommended pattern
+==================================================
+
+🧠 Reconciliation Kya Hai?
+
+👉 Reconciliation React का वो process है जिसमें old Virtual DOM और 
+  new Virtual DOM compare (diff) करके actual UI updates decide किए जाते हैं 
+👉 React me reconciliation ka matlab hota hai:
+    UI ko update karne ka process jab state ya props change hote hain 
+👉 State ya Props change hone par Reconciliation run hota hai.
+
+Benefits
+
+✅ Fast Updates
+
+✅ Better Performance
+
+✅ Minimum DOM Manipulation
+
+--------------------------------------------------
+
+🧠 Code Splitting
+
+👉 Code Splitting का मतलब है कि आपका JavaScript bundle एक साथ नहीं बल्कि'
+छोटे-छोटे chunks में load हो।
+यह technique initial load fast करने और large applications को optimize करने के
+ लिए use होती है। 
+ 
+क्यों जरूरी है?
+अगर app बहुत बड़ा है → पूरी JS एक साथ load होगी → slow first render
+User को वो code चाहिए जो अभी view में है → बाकी code बाद में load कर सकते हैं
+
+✅ Fast Initial Load
+
+✅ Better Performance
+
+✅ Smaller Bundle Size
+
+Types
+
+1. Route Based Code Splitting
+   const Home = lazy(() => import("./Home"));
+👉 Route open hone par hi component load hoga.
+
+2. Component-based Code Splitting
+👉 Specific heavy components ko split karna
+const Chart = lazy(() => import("./components/Chart"));
+
+👉 Example:
+charts 📊
+modals
+dashboards
+
+ 3. Dynamic import (manual code splitting)
+ 
+import("./utils/math").then((module) => {
+  console.log(module.add(2, 3));
+});
+👉 Use cases:
+conditional loading
+on-demand features
+👉 Code splitting 3 ways se hota hai: routes, components, aur dynamic imports
+
+--------------------------------------------------
+
+🧠 Virtual DOM Kya Hai?
+
+👉 Virtual DOM actual DOM ki lightweight copy hoti hai.
+👉 React pehle Virtual DOM update karta hai.
+👉 Phir old aur new Virtual DOM compare karta hai.
+👉 Sirf changed part Actual DOM mein update hota hai.
+
+Benefits
+
+✅ Fast Rendering
+✅ Better Performance
+✅ Less DOM Manipulation
+
+Real DOM: Browser का actual DOM होता है। इसमें कोई भी change करना महँगा (slow) होता है
+क्योंकि हर update पर पूरा DOM tree को re-render करना पड़ता है।
+Virtual DOM: React एक lightweight JavaScript object के रूप में DOM की copy रखता है। 
+जब state या props बदलते हैं, React पहले Virtual DOM को update करता है → फिर पुराना और 
+नया Virtual DOM compare (diffing) करता है → और सिर्फ वही changes real DOM में apply 
+करता है।
+इसलिए Virtual DOM directly पूरे DOM को update नहीं करता, बल्कि minimum updates 
+real DOM में apply करता है → यही कारण है कि ये faster है।
+
+--------------------------------------------------
+
+🧠 React Lifecycle
+
+React में Lifecycle Methods (या React Life Cycle) का मतलब है —
+किसी React component के बनने से लेकर हटने तक के पूरे जीवन के चरण (phases)।
+हर React component का एक Life Cycle होता है —
+जिसमें तीन मुख्य चरण आते हैं 👇
+
+1. componentDidMount()
+2. componentDidUpdate()
+3. componentWillUnmount()
+
+React Hooks में ==> useEffect() वही काम करता है जो Class Components में 
+Lifecycle Methods करते हैं।
+
+
+3 Main Phases
+
+1. Mounting or 
+
+Component pehli baar render hota hai.
+
+Function Component:
+
+useEffect(() => {
+   console.log("Mounted");
+}, []);
+
+Use Cases
+
+✅ API Calls
+
+✅ Data Fetching
+
+✅ Event Listeners
+
+--------------------------------------------------
+
+2. Updating
+
+Jab State ya Props change hote hain.
+
+Function Component:
+
+useEffect(() => {
+   console.log("Updated");
+});
+
+Use Cases
+
+✅ Data Update
+✅ Side Effects
+
+--------------------------------------------------
+
+3. Unmounting
+
+Jab Component DOM se remove ho jata hai.
+Function Component:
+
+useEffect(() => {
+   return () => {
+      console.log("Unmounted");
+   };
+}, []);
+
+Use Cases
+
+✅ Cleanup
+✅ Remove Event Listener
+✅ Clear Timer
+
+--------------------------------------------------
+
+🧠 HOC (Higher Order Component)
+
+👉 HOC ek function hota hai jo component ko input leta hai aur enhanced component return karta hai.
+
+Syntax
+
+const EnhancedComponent = HOC(Component);
+
+Use Cases
+
+✅ Authentication
+
+✅ Logging
+
+✅ Permission Handling
+
+✅ Reusable Logic
+
+--------------------------------------------------
+
+2. Component Based Code Splitting
+
+const Chart = lazy(() => import("./Chart"));
+
+👉 Heavy component ko alag load karna.
+
+Examples
+
+✅ Charts
+
+✅ Dashboards
+
+✅ Modals
+
+--------------------------------------------------
+
+3. Dynamic Import
+
+import("./utils/math").then((module) => {
+   console.log(module.add(2,3));
+});
+
+Use Cases
+
+✅ Conditional Loading
+
+✅ On Demand Features
+
+--------------------------------------------------
+
+🧠 Automatic Batching
+
+👉 React multiple state updates ko ek render mein combine kar deta hai.
+
+Example
+
+setName("Bhuvan");
+setAge(25);
+setCity("Delhi");
+
+👉 Sirf 1 render hoga.
+
+Benefits
+
+✅ Better Performance
+
+✅ Less Re-rendering
+
+--------------------------------------------------
+
+🧠 React.memo
+
+👉 React.memo component ko unnecessary re-render hone se bachata hai.
+
+👉 Agar props change nahi hote to component dubara render nahi hota.
+
+Use Cases
+
+✅ Large Lists
+
+✅ Expensive Components
+
+✅ Dashboard Widgets
+
+--------------------------------------------------
+
+🧠 useMemo
+
+👉 Expensive calculation ke result ko cache karta hai.
+
+Use Cases
+
+✅ Heavy Calculations
+
+✅ Filtering Large Lists
+
+✅ Derived Values
+
+Easy Rule
+
+👉 Value Save Karni Hai → useMemo
+
+--------------------------------------------------
+
+🧠 useCallback
+
+👉 Function reference ko memoize karta hai.
+
+Use Cases
+
+✅ Child Component Optimization
+
+✅ React.memo ke saath
+
+Easy Rule
+
+👉 Function Save Karna Hai → useCallback
+
+--------------------------------------------------
+
+🧠 useTransition
+
+👉 React ka performance optimization hook hai.
+
+👉 Heavy state updates ko low priority bana deta hai.
+
+Syntax
+
+const [isPending, startTransition] = useTransition();
+
+Use Cases
+
+✅ Large List Filtering
+
+✅ Heavy Rendering
+
+✅ Complex Search Results
+
+Use Mat Karo
+
+❌ API Calls
+
+❌ Small Lists
+
+Easy Rule
+
+👉 Network Slow → Debounce
+
+👉 Rendering Slow → useTransition
+
+--------------------------------------------------
+🧠 React Performance Optimization ? kya hia? 
+React apps में कभी-कभी UI slow या laggy हो सकता है। इसका main reason होता है:
+Unnecessary re-renders, heavy computation, large lists, 
+or bad component structure
+🔹 1️.se React.memo for Components
+🔹 2️.Use useMemo for Expensive Calculations
+🔹 3️.Use useCallback for Functions
+🔹 4️.Code Splitting + Lazy Loading
+
+Code Splitting क्या है?
+Code Splitting का मतलब है कि आपका JavaScript bundle एक साथ नहीं बल्कि छोटे-छोटे 
+chunks में load हो।
+यह technique initial load fast करने और large applications को optimize करने के लिए
+use होती है।
+क्यों जरूरी है?
+अगर app बहुत बड़ा है → पूरी JS एक साथ load होगी → slow first render
+User को वो code चाहिए जो अभी view में है → बाकी code बाद में load कर सकते हैं
+
+--------------------------------------------------
+🧠 useEffect ??
+useEffect React me side effects handle karne ke liye use hota hai.
+Side effects = wo kaam jo component ke render ke bahar hota hai, jaise:
+
+API call / data fetch
+DOM update
+Timer set karna (setTimeout, setInterval)
+LocalStorage / sessionStorage read/write
+
+
+1️.API Call
+React me API call ke liye useEffect ka use kiya jata hai 
+taaki data fetch sirf ek baar ho aur component baar-baar re-render na ho.
+Agar useEffect na ho, to API call har render me repeat hogi aur
+performance slow ho jayegi.
+ 
+2.DOM Update
+	DOM update ko useEffect me handle kiya jata hai taaki update 
+	render ke baad safe ho aur unnecessary DOM changes na ho.
+	Agar useEffect na ho, to DOM har render me update hoga, 
+	performance slow hogi aur React ke Virtual 
+	DOM ka sync kharab ho sakta hai
+ 
+3.Timer (setTimeout / setInterval)
+	Timers ko useEffect me handle kiya jata hai taaki component 
+	ke render ke baad timer set ho aur cleanup ho sake.
+	Agar useEffect na ho, to har render me naya timer 
+	create hoga, multiple timers chalenge aur 
+	UI unpredictable ho sakta hai.
+
+
+--------------------------------------------------
+🧠 Custom Hook
+👉 Custom Hook ek reusable JavaScript function hota hai jo React Hooks ka 
+use karta hai.
+Rules
+
+1. Name use se start hona chahiye.
+2. Hook ke andar dusre hooks use kar sakte hain.
+
+Examples
+
+✅ useDebounce
+
+✅ useFetch
+
+✅ useLocalStorage
+
+Benefits
+
+✅ Reusable Logic
+
+✅ Clean Code
+
+--------------------------------------------------
+
+🧠 useDebounce
+
+👉 User ke action ko delay karne ke liye use hota hai.
+
+👉 Function tab execute hota hai jab user kuch time tak action karna band kar de.
+
+Use Cases
+
+✅ Search Input
+
+✅ API Calls
+
+✅ Auto Complete
+
+Benefits
+
+✅ Less API Requests
+
+✅ Better Performance
+
+--------------------------------------------------
+
+🧠 State Management
+
+👉 Multiple Components ke shared data ko manage karna State Management kehlata hai.
+
+Popular Libraries
+
+✅ Redux
+
+✅ Redux Toolkit
+
+✅ Zustand
+
+✅ Context API
+
+--------------------------------------------------
+
+🧠 React Query (TanStack Query)
+
+👉 React Query ka naya naam TanStack Query hai.
+
+👉 Ye server state management library hai.
+
+Features
+
+✅ API Fetching
+
+✅ Caching
+
+✅ Loading State
+
+✅ Error Handling
+
+✅ Background Refetching
+
+Main Hooks
+
+1. useQuery()
+
+Data Fetch Karne Ke Liye
+
+2. useMutation()
+
+Create / Update / Delete Ke Liye
+
+Benefits
+
+✅ Less Boilerplate
+
+✅ Better Performance
+
+--------------------------------------------------
+
+🧠 React Router
+
+👉 React Application mein navigation handle karne ke liye use hota hai.
+
+Important APIs
+
+loader
+
+👉 Route load hone se pehle data fetch karta hai.
+
+useLoaderData()
+
+👉 Loader ka data access karne ke liye.
+
+useNavigate()
+
+👉 Programmatically navigation karne ke liye.
+
+useNavigation()
+
+👉 Loading state check karne ke liye.
+
+Example
+
+if(navigation.state === "loading"){
+   return <h1>Loading...</h1>
+}
+
+--------------------------------------------------
+
+🧠 Large List Optimization
+
+👉 Bahut bade data ko ek saath render karna performance ko slow kar sakta hai.
+
+Optimization Techniques
+
+1. Pagination
+
+2. Infinite Scroll
+
+3. React.memo
+
+4. useMemo
+
+5. Virtualization
+
+Libraries
+
+✅ react-window
+
+✅ react-virtualized
+
+--------------------------------------------------
+
+🧠 React 19 New Hooks
+
+1. useActionState()
+
+👉 Form Actions aur Async State Handle Karne Ke Liye.
+
+2. useFormStatus()
+
+👉 Form Submission Status Track Karne Ke Liye.
+
+--------------------------------------------------
+
+🧠 ENV Variables
+
+👉 Environment specific values ko store karne ke liye use hote hain.
+
+Examples
+
+VITE_API_URL=xyz
+
+VITE_SECRET_KEY=abc
+
+Access
+
+import.meta.env.VITE_API_URL
+
+Use Cases
+
+✅ API URLs
+
+✅ Configurations
+
+✅ Environment Specific Values
+
+--------------------------------------------------
+
+🧠 Params vs Props
+
+Props
+
+👉 Parent Component se Child Component ko data pass karne ka tarika.
+
+Params
+
+👉 URL se dynamic data lene ka tarika.
+
+Example
+
+/users/:id
+
+const { id } = useParams();
+
+👉 Params = URL Data
+
+👉 Props = Component Data
+
+==================================================
+
+🧠 🔹 Fiber क्यों आया?
+React 15 और पुराने version में:
+React UI को render करता था एक साथ पूरा (stack reconciliation)
+अगर UI बड़ा या complex था, तो browser freeze हो सकता था
+React Fiber के साथ:
+React अब work को छोटे pieces में divide करता है
+Important updates (जैसे user typing) पहले process होते हैं
+Low-priority work बाद में होता है
+UI हमेशा smooth और responsive रहता है
+ 
+Old React: एक heavy task पूरे browser को block कर देता है
+Fiber React: CPU की तरह multi-tasking करता है → urgent task पहले, 
+long task बाद में, UI freeze नहीं होता
+ 
+React Fiber React का new reconciler है जो UI rendering को small chunks में
+divide करता है, priority set करता है और updates को interrupt/continue कर सकता है,
+जिससे UI smooth और fast रहता है।
+ 
+ 
+Real-Life Example (Performance)
+Header और Navigation सबसे पहले दिखते हैं
+Main content जैसे ProductList बाद में lazy load होता है
+Footer last में render होता है
+इससे user को fast UI feedback मिलता है और app smooth लगता है
+
+==================================================
+
+🧠 React में Keys का महत्व ??
+Keys React में unique पहचान होती हैं, जो list के elements को track करने में मदद करती हैं।
+अगर Key unique है, React समझ जाता है कि कौन सा element update, delete या add हुआ।
+अगर Key नहीं है, React हर element को फिर से render कर देता है, जिससे 
+performance slow हो जाती है।
+Keys हर element को stable पहचान देती हैं।
+इससे user input या state list update होने पर भी lose नहीं होती।
+==================================================
+
+ 🧠 what is Synthetic Events in react ?
+	Matlab jab hum React me onChange, onClick jaise events use karte hain,
+	to React browser ke native event ke upar ek wrapper bana deta hai, 
+	jise SyntheticBaseEvent kehte hain.
+ 
+	Ye wrapper native event ko directly use karne ke bajay usko wrap karta hai, 
+	taaki har browser me event same tarah se kaam kare.
+	Iske andar event ka data hota hai (jaise target, type, nativeEvent), 
+	lekin onChange ya onClick jaise handlers iske andar nahi hote.
+	
+React me jo bhi native browser events hote hain (click, change, submit, input, etc.),
+unko React SyntheticEvent / SyntheticBaseEvent ke through wrap kar deta hai,
+taaki sabhi browsers me same tarah se kaam kare.
+
+==================================================
+ 🧠 StrictMode :
+React में StrictMode एक special wrapper है जो development mode में कुछ potential 
+problems को detect करने में मदद करता है।
+यह extra checks run करता है ताकि आप future में bugs और unsafe patterns से बच सकें।
+सिर्फ development
+==================================================
+
+ 🧠 Controlled और Uncontrolled Components में क्या फर्क है?
+✅ Controlled Component
+जब किसी form input (जैसे input, textarea, select) का value React state
+ से control होता है, तो उसे Controlled Component कहते हैं।
+ 
+मतलब → React state ही single source of truth है।
+Change करने पर हम onChange से state update करते हैं।
+फायदा: Input data React के control में होता है → 
+validation, formatting, conditionally update करना आसान है।
+
+Uncontrolled Component
+जब input का data React state में नहीं, 
+बल्कि सीधे DOM के अंदर (default behavior) manage होता है,
+ तो उसे Uncontrolled Component कहते हैं।
+इसमें value access करने के लिए ref का use करना पड़ता है।
+
+फायदा: Simple forms के लिए less code. लेकिन validation और control React से करना मुश्किल।
+
+==================================================
+🧠 Conditional Rendering ,Lifting State Up, Prop Drilling , Context API ??
+
+Conditional Rendering
+UI ko condition ke basis par show ya hide karna.
+
+Lifting State Up
+Shared state ko child components se parent component mein move karna taki
+multiple components us state ko access aur update kar saken.
+
+Prop Drilling
+Data ko parent se deeply nested child component 
+tak props ke through pass karna.
+
+Context API
+Props ko har level par pass kiye bina data ko multiple
+components ke saath share karne ka React feature.
+
+
+
+
+==================================================
+React Interview Most Important Topics
+
+1. Reconciliation
+2. Virtual DOM
+3. Lifecycle
+4. HOC
+5. Code Splitting
+6. React.memo
+7. useMemo
+8. useCallback
+9. useTransition
+10. Custom Hooks
+11. React Query
+12. React Router
+13. State Management
+14. Automatic Batching
+15. Large List Optimization
+16. React 19 Hooks
+17. ENV Variables
+18. Params vs Props
+
+==================================================

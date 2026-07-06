@@ -3,46 +3,30 @@ import "./App.css";
 import Home from "./components/Home";
 
 function App() {
+  const namevar = "bhuvan";
+  const array = [1, 2, 3, "rss paul", true];
   const obj = {
-    name: "rahul",
-    age: 22,
+    name: "kabir",
+    age: 32,
     isActive: true,
   };
 
-  const arr = [1, 2, 3, "bhuvan", 5, true, false];
-
-  const arryObj = [
+  const arrayObj = [
     {
-      department: "it",
-      sal: "90000",
-      name: "rahul",
-      senior: true,
+      name: "rss",
+      age: 32,
+      active: true,
     },
     {
-      department: "finance",
-      sal: "90000",
-      name: "kabir",
-      senior: false,
+      name: "paul",
+      age: 32,
+      active: false,
     },
   ];
 
-  const [customName, setCustomName] = useState("");
-
-  const getName = (mynmae: string): void => {
-    setCustomName(mynmae);
-  };
-
   return (
     <>
-      <Home
-        age={25}
-        arr={arr}
-        obj={obj}
-        myname="bhuvan Chander"
-        getName={getName}
-        arryObj={arryObj}
-      />
-      <p>{customName}</p>
+      <Home namevar={namevar} array={array} obj={obj} arrayObj={arrayObj} />
     </>
   );
 }

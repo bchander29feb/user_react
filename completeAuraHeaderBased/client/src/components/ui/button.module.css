@@ -1,0 +1,13 @@
+.btn {
+  padding: 5px 10px;
+}
+
+.primary {
+  background-color: green;
+  color: #fff;
+}
+
+.secondary {
+  background-color: red;
+  color: #fff;
+}

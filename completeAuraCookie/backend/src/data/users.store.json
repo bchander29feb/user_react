@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "cooki",
+    "email": "cooki@gmail.com",
+    "password": "$2a$12$HeV99sJn5l4IO.7vKXDuGelZe6Ve5gNq8uo5zzvnaU1lWWe6IFnYi",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "name": "BHUVAN CHANDER Updated",
+    "email": "bcjupdaed@gmail.om",
+    "password": "$2a$12$Va7It4pw5cqIZkTn6r6hXOIYR117aTuxLnbDrUOsWbi/08Z9GK/Se",
+    "role": "user"
+  }
+]
